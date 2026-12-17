@@ -1,0 +1,4294 @@
+<!DOCTYPE html>
+<html lang="bn" dir="ltr" data-theme="light" data-bn-font="nikosh">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F294A" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="description" content="Time Tracker — Personal Time, Study, Prayer, Diary & Statement Management App (Offline PWA)." />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/icon-192.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <title>Time Tracker — ব্যক্তিগত সময়, জীবন ও স্টেটমেন্ট অ্যাপ</title>
+  <style>
+    /* =========================================================================
+       3 BANGLA FONTS (NIKOSH, NOTO SANS BENGALI, HIND SILIGURI) + ENGLISH
+       ========================================================================= */
+    @font-face {
+      font-family: "Nikosh";
+      src: local("Nikosh"), local("NikoshBAN"), url("./assets/fonts/Nikosh.woff2") format("woff2"), url("./assets/fonts/Nikosh.ttf") format("truetype"), local("Kalpurush"), local("SolaimanLipi");
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Noto Sans Bengali";
+      src: local("Noto Sans Bengali"), local("NotoSansBengali"), url("./assets/fonts/NotoSansBengali.woff2") format("woff2"), url("./assets/fonts/NotoSansBengali.ttf") format("truetype");
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Hind Siliguri";
+      src: local("Hind Siliguri"), local("HindSiliguri"), url("./assets/fonts/HindSiliguri.woff2") format("woff2"), url("./assets/fonts/HindSiliguri.ttf") format("truetype");
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --navy: #0F294A;
+      --navy-2: #183A66;
+      --teal: #0D7A6B;
+      --teal-soft: rgba(13, 122, 107, 0.12);
+      --gold: #B8861B;
+      --gold-soft: rgba(184, 134, 27, 0.14);
+      --blue-card: #1D4ED8;
+      --purple-card: #6D28D9;
+      --bg: #F3F6FA;
+      --surface: #FFFFFF;
+      --surface-2: #EDF2F8;
+      --text: #0F172A;
+      --muted: #475569;
+      --border: #D5DFEC;
+      --danger: #B91C1C;
+      --danger-soft: rgba(185, 28, 28, 0.12);
+      --success: #157347;
+      --success-soft: rgba(21, 115, 71, 0.12);
+      --shadow: 0 8px 24px rgba(15, 41, 74, 0.06);
+      --radius: 14px;
+      --radius-sm: 10px;
+      --sidebar-w: 264px;
+      --bottom-h: 66px;
+
+      --font-en: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --font-ar: "Amiri", "Noto Naskh Arabic", serif;
+      --active-font-stack: "Nikosh", "Kalpurush", "SolaimanLipi", "Noto Sans Bengali", "Hind Siliguri", var(--font-en), sans-serif;
+
+      --fs-h1: clamp(22px, 2.5vw, 30px);
+      --fs-h2: clamp(17px, 1.9vw, 21px);
+      --fs-h3: clamp(15px, 1.4vw, 17px);
+      --fs-body: clamp(14px, 1.02vw, 15.5px);
+      --fs-sm: clamp(12px, 0.9vw, 13.5px);
+      --fs-btn: clamp(13.5px, 1vw, 14.5px);
+    }
+
+    html[data-bn-font="nikosh"] {
+      --active-font-stack: "Nikosh", "Kalpurush", "SolaimanLipi", var(--font-en), sans-serif;
+    }
+
+    html[data-bn-font="noto"] {
+      --active-font-stack: "Noto Sans Bengali", "Nikosh", var(--font-en), sans-serif;
+    }
+
+    html[data-bn-font="hind"] {
+      --active-font-stack: "Hind Siliguri", "Nikosh", var(--font-en), sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0B1220;
+      --surface: #131E33;
+      --surface-2: #1B2944;
+      --text: #F8FAFC;
+      --muted: #9FB0C9;
+      --border: #273858;
+      --navy: #1E477A;
+      --navy-2: #285B9B;
+      --teal: #14B8A6;
+      --teal-soft: rgba(20, 184, 166, 0.16);
+      --gold: #F59E0B;
+      --gold-soft: rgba(245, 158, 11, 0.16);
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: var(--active-font-stack);
+      font-size: var(--fs-body);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.62;
+      letter-spacing: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body, button, input, select, textarea, .card, .stat-box, .report-sheet, .modal-box, .sidebar, .topbar {
+      font-family: var(--active-font-stack);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--teal);
+      outline-offset: 2px;
+    }
+
+    button, input, select, textarea {
+      color: inherit;
+      letter-spacing: 0;
+      max-width: 100%;
+    }
+
+    button {
+      cursor: pointer;
+      min-height: 40px;
+    }
+
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+      max-width: 100vw;
+      overflow-x: hidden;
+    }
+
+    .sidebar {
+      width: var(--sidebar-w);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 40;
+      transition: transform 0.2s ease;
+    }
+
+    .sidebar-brand {
+      padding: 18px 16px;
+      border-bottom: 1px solid var(--border);
+      background: linear-gradient(135deg, var(--navy), var(--navy-2));
+      color: #FFFFFF;
+    }
+
+    .sidebar-brand h1 {
+      margin: 0;
+      font-size: 1.22rem;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .sidebar-brand p {
+      margin: 4px 0 0;
+      font-size: var(--fs-sm);
+      opacity: 0.92;
+      line-height: 1.4;
+    }
+
+    .nav-scroll {
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px 8px;
+    }
+
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      margin-bottom: 2px;
+      border: 0;
+      border-radius: var(--radius-sm);
+      background: transparent;
+      text-align: left;
+      font-size: var(--fs-sm);
+      color: var(--text);
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-item:hover { background: var(--surface-2); }
+
+    .nav-item.active {
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-weight: 700;
+    }
+
+    .main-wrap {
+      flex: 1;
+      margin-left: var(--sidebar-w);
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      padding-top: calc(10px + env(safe-area-inset-top));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1 1 180px;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: var(--radius-sm);
+      padding: 7px 11px;
+      font-size: 1rem;
+      min-width: 40px;
+      min-height: 40px;
+    }
+
+    .topbar-title {
+      font-weight: 700;
+      font-size: var(--fs-h3);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 4px 12px;
+      gap: 6px;
+    }
+
+    .search-box input {
+      border: 0;
+      background: transparent;
+      outline: none;
+      font-size: var(--fs-sm);
+      width: 150px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+    }
+
+    .pill.online {
+      background: var(--success-soft);
+      color: var(--success);
+      border-color: transparent;
+    }
+
+    .pill.offline {
+      background: var(--gold-soft);
+      color: var(--gold);
+      border-color: transparent;
+    }
+
+    .content {
+      flex: 1;
+      padding: 18px;
+      max-width: 1440px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .pwa-update-banner {
+      display: none;
+      background: var(--teal);
+      color: #FFFFFF;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 14px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pwa-update-banner.show { display: flex; }
+
+    .bismillah-card {
+      background: linear-gradient(120deg, var(--navy) 0%, var(--navy-2) 65%, var(--teal) 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .bismillah-ar {
+      width: 100%;
+      text-align: center;
+      direction: rtl;
+      unicode-bidi: isolate;
+      font-family: var(--font-ar);
+      font-size: clamp(23px, 3vw, 31px);
+      color: #FDE047;
+      margin-bottom: 2px;
+      line-height: 1.65;
+      letter-spacing: 0;
+    }
+
+    .dash-hero-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .page-main-heading {
+      margin: 0 0 12px;
+      font-size: var(--fs-h1);
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--navy);
+      overflow-wrap: break-word;
+    }
+
+    [data-theme="dark"] .page-main-heading { color: #F8FAFC; }
+
+    .date-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: var(--fs-sm);
+      opacity: 0.96;
+    }
+
+    .clock-badge {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: var(--fs-body);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+      min-width: 0;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: var(--fs-h3);
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--navy);
+      overflow-wrap: break-word;
+    }
+
+    [data-theme="dark"] .card-title { color: #E2E8F0; }
+
+    .section-divider {
+      border: 0;
+      border-top: 1px solid var(--border);
+      margin: 14px 0;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--teal);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    .stat-box.accent-navy { border-left-color: var(--navy); }
+    .stat-box.accent-gold { border-left-color: var(--gold); }
+    .stat-box.accent-blue { border-left-color: var(--blue-card); }
+
+    .stat-label {
+      font-size: var(--fs-sm);
+      color: var(--muted);
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-size: var(--fs-h2);
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.25;
+      overflow-wrap: break-word;
+    }
+
+    [data-theme="dark"] .stat-value { color: #F8FAFC; }
+
+    .stat-sub {
+      font-size: var(--fs-sm);
+      color: var(--teal);
+      margin-top: 5px;
+      font-weight: 600;
+    }
+
+    .report-sheet {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .report-identity-banner {
+      background: linear-gradient(125deg, var(--navy) 0%, var(--navy-2) 60%, var(--teal) 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-sm);
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .report-identity-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+      font-size: var(--fs-sm);
+    }
+
+    .report-id-chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    .profile-hero {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .profile-avatar {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--teal);
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      flex-shrink: 0;
+    }
+
+    .profile-meta {
+      flex: 1 1 220px;
+      min-width: 0;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: var(--fs-btn);
+      font-weight: 600;
+      line-height: 1.25;
+      min-height: 40px;
+      transition: background 0.15s ease, filter 0.15s ease;
+    }
+
+    .btn:hover { filter: brightness(0.97); }
+
+    .btn-primary {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-color: var(--navy);
+    }
+
+    .btn-teal {
+      background: var(--teal);
+      color: #FFFFFF;
+      border-color: var(--teal);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #FFFFFF;
+      border-color: var(--gold);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #FFFFFF;
+      border-color: var(--danger);
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: var(--fs-sm);
+      min-height: 36px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 10px;
+      min-width: 0;
+    }
+
+    .field label {
+      font-size: var(--fs-sm);
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-size: var(--fs-body);
+      min-height: 40px;
+    }
+
+    .field textarea {
+      min-height: 82px;
+      resize: vertical;
+    }
+
+    .notice-banner {
+      border-left: 4px solid var(--gold);
+      background: var(--gold-soft);
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .notice-banner.urgent {
+      border-left-color: var(--danger);
+      background: var(--danger-soft);
+    }
+
+    .notice-banner.important {
+      border-left-color: var(--teal);
+      background: var(--teal-soft);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: var(--fs-sm);
+    }
+
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    th {
+      background: var(--surface-2);
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      background: var(--teal-soft);
+      color: var(--teal);
+    }
+
+    .badge.warn {
+      background: var(--gold-soft);
+      color: var(--gold);
+    }
+
+    .badge.err {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .bar-track {
+      height: 10px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--teal), var(--navy-2));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .dist-row {
+      display: grid;
+      grid-template-columns: 140px 1fr 102px;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 9px;
+      font-size: var(--fs-sm);
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 5px;
+    }
+
+    .cal-head {
+      text-align: center;
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      color: var(--muted);
+      padding: 6px 0;
+    }
+
+    .cal-day {
+      min-height: 74px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 5px;
+      background: var(--bg);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+    }
+
+    .cal-day:hover { border-color: var(--teal); }
+
+    .cal-day.today {
+      border: 2px solid var(--gold);
+      background: var(--gold-soft);
+    }
+
+    .cal-day.muted { opacity: 0.4; }
+
+    .cal-dots {
+      display: flex;
+      gap: 3px;
+      flex-wrap: wrap;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .app-footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 16px;
+      padding-bottom: calc(16px + env(safe-area-inset-bottom));
+      text-align: center;
+      font-size: var(--fs-sm);
+      color: var(--muted);
+    }
+
+    .app-footer a {
+      color: var(--teal);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      min-height: var(--bottom-h);
+      padding-bottom: env(safe-area-inset-bottom);
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      z-index: 45;
+      justify-content: space-around;
+      align-items: center;
+    }
+
+    .bottom-btn {
+      border: 0;
+      background: transparent;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      font-size: 12px;
+      gap: 2px;
+      color: var(--muted);
+      padding: 6px 4px;
+      min-height: 44px;
+      min-width: 48px;
+    }
+
+    .bottom-btn.active {
+      color: var(--teal);
+      font-weight: 700;
+    }
+
+    .toast-wrap {
+      position: fixed;
+      bottom: calc(var(--bottom-h) + 14px + env(safe-area-inset-bottom));
+      right: 14px;
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .toast {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow);
+      font-size: var(--fs-sm);
+      max-width: 320px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(16, 24, 39, 0.58);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 660px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .lock-screen {
+      position: fixed;
+      inset: 0;
+      background: var(--navy);
+      color: #FFFFFF;
+      z-index: 120;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lock-screen.open { display: flex; }
+
+    .lock-card {
+      background: var(--surface);
+      color: var(--text);
+      padding: 22px;
+      border-radius: var(--radius);
+      max-width: 360px;
+      width: 100%;
+      text-align: center;
+    }
+
+    @media (max-width: 1100px) {
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3, .grid-2 { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .sidebar { transform: translateX(-100%); }
+      .sidebar.open { transform: translateX(0); }
+      .main-wrap {
+        margin-left: 0;
+        padding-bottom: calc(var(--bottom-h) + 14px + env(safe-area-inset-bottom));
+      }
+      .mobile-menu-btn { display: inline-flex; }
+      .bottom-nav { display: flex; }
+      .content { padding: 12px; }
+      .card, .stat-box, .report-sheet, .dash-hero-strip { padding: 13px; }
+      .grid-4 { gap: 10px; }
+      .search-box input { width: 96px; }
+      .dist-row { grid-template-columns: 92px 1fr 78px; gap: 6px; }
+      .cal-grid { gap: 3px; }
+      .cal-day { min-height: 58px; padding: 4px; }
+    }
+
+    @media (min-width: 769px) {
+      .toast-wrap { bottom: 20px; }
+    }
+
+    @media print {
+      .sidebar, .topbar, .bottom-nav, .no-print, .toast-wrap, .pwa-update-banner, .app-footer { display: none !important; }
+      .main-wrap { margin-left: 0 !important; padding-bottom: 0 !important; }
+      .content { padding: 0 !important; max-width: 100% !important; }
+      .card, .stat-box, .report-sheet { box-shadow: none !important; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div id="lockScreen" class="lock-screen" role="dialog" aria-modal="true" aria-label="App Lock">
+    <div class="lock-card">
+      <div class="bismillah-ar" style="color:var(--gold);font-size:24px;">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+      <h2 style="margin:6px 0;font-size:var(--fs-h2);">Time Tracker Lock</h2>
+      <p style="font-size:var(--fs-sm);color:var(--muted);" id="lockPromptText">অ্যাপ খুলতে আপনার স্থানীয় PIN দিন</p>
+      <div class="field">
+        <label for="unlockPinInput">PIN</label>
+        <input type="password" id="unlockPinInput" inputmode="numeric" maxlength="8" placeholder="PIN" style="text-align:center;font-size:1.1rem;letter-spacing:4px;" />
+      </div>
+      <button class="btn btn-primary" style="width:100%;" onclick="unlockApp()" id="unlockBtnText">আনলক করুন</button>
+      <p id="lockError" style="color:var(--danger);font-size:var(--fs-sm);margin:8px 0 0;"></p>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-brand">
+        <h1>Time Tracker</h1>
+        <p id="brandSubtitle">আমার জীবন, আমার সময়, আমার প্রতিদিনের হিসাব</p>
+      </div>
+      <nav id="navList" class="nav-scroll"></nav>
+    </aside>
+
+    <div class="main-wrap">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" onclick="toggleSidebar()" aria-label="Menu">☰</button>
+          <span id="pageTitle" class="topbar-title">Time Tracker</span>
+        </div>
+        <div class="topbar-actions">
+          <div class="search-box">
+            <span aria-hidden="true">🔍</span>
+            <input type="text" id="globalSearchInput" aria-label="Global Search" placeholder="খুঁজুন..." oninput="handleGlobalSearch(this.value)" />
+          </div>
+          <button id="installPwaBtn" class="btn btn-sm btn-teal" onclick="installPWA()">📲 Install</button>
+          <span id="netStatusPill" class="pill online" aria-live="polite">● Online</span>
+          <button class="btn btn-sm" onclick="quickToggleLanguage()" id="langToggleBtn" title="Language">EN / বাং</button>
+          <button class="btn btn-sm" onclick="toggleTheme()" aria-label="Theme" title="Theme">🌓</button>
+          <button class="btn btn-sm" onclick="openUniversalShareModal('app')" aria-label="Share" title="Share">📤</button>
+          <button class="btn btn-sm btn-gold" onclick="openDailyReviewModal()" id="nightReviewBtn">🌙 10 PM</button>
+        </div>
+      </header>
+
+      <main id="appView" class="content" tabindex="-1">
+        <div id="pwaUpdateBanner" class="pwa-update-banner" role="alert">
+          <span id="pwaUpdateText">🔄 অ্যাপের নতুন সংস্করণ প্রস্তুত আছে।</span>
+          <button class="btn btn-sm" style="background:#FFFFFF;color:var(--navy);" onclick="applyServiceWorkerUpdate()" id="pwaUpdateBtn">Update Now</button>
+        </div>
+        <div id="viewMount"></div>
+      </main>
+
+      <footer class="app-footer">
+        <div><strong>Time Tracker</strong> • Personal Life & Time Management • v2.4.0</div>
+        <div>Website: <a href="https://salmanfarshi1630.github.io/" target="_blank" rel="noopener noreferrer">https://salmanfarshi1630.github.io/</a></div>
+        <div>© <span id="footerYear">2026</span> Time Tracker — All rights reserved</div>
+      </footer>
+    </div>
+  </div>
+
+  <nav class="bottom-nav" id="bottomNav" aria-label="Mobile Navigation">
+    <button class="bottom-btn active" data-route="dashboard" onclick="navigate('dashboard')"><span>🏠</span><span id="bn_home">হোম</span></button>
+    <button class="bottom-btn" data-route="my_day" onclick="navigate('my_day')"><span>☀️</span><span id="bn_day">আজকের দিন</span></button>
+    <button class="bottom-btn" data-route="activity" onclick="navigate('activity')"><span>⏱️</span><span id="bn_act">কার্যক্রম</span></button>
+    <button class="bottom-btn" data-route="reports" onclick="navigate('reports')"><span>📊</span><span id="bn_rep">স্টেটমেন্ট</span></button>
+    <button class="bottom-btn" data-route="profile" onclick="navigate('profile')"><span>👤</span><span id="bn_prof">প্রোফাইল</span></button>
+  </nav>
+
+  <div id="toastWrap" class="toast-wrap" aria-live="polite"></div>
+
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" onclick="if(event.target===this)closeModal()">
+    <div class="modal-box">
+      <div class="card-header" style="margin-bottom:10px;">
+        <h2 id="modalTitle" class="card-title"></h2>
+        <button class="btn btn-sm" onclick="closeModal()" aria-label="Close">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       TIME TRACKER — OFFLINE-FIRST INDEXEDDB CORE, BILINGUAL & 3 BANGLA FONTS
+       ========================================================================= */
+
+    const DB_NAME = "TimeTrackerAppDB";
+    const DB_VERSION = 3;
+    const STORES = [
+      "activities", "prayers", "study_sessions", "subjects", "private_classes",
+      "sleep_records", "diary_entries", "notes", "attachments", "categories",
+      "goals", "habits", "tasks", "reminders", "projects", "settings",
+      "profile", "app_metadata"
+    ];
+
+    const DEFAULT_CATEGORIES = [
+      { id: "cat_study", name: "Study", bn: "পড়াশোনা", color: "#0F294A", subs: ["পড়া", "রিভিশন", "হোমওয়ার্ক", "পরীক্ষা"] },
+      { id: "cat_sleep", name: "Sleep", bn: "ঘুম", color: "#3B5998", subs: ["রাতের ঘুম", "দিনের ঘুম"] },
+      { id: "cat_prayer", name: "Prayer", bn: "নামাজ ও ইবাদত", color: "#0D7A6B", subs: ["ফজর", "যোহর", "আসর", "মাগরিব", "এশা", "কুরআন", "যিকির"] },
+      { id: "cat_private", name: "Private", bn: "প্রাইভেট ও ক্লাস", color: "#6A1B9A", subs: ["প্রাইভেট", "কোচিং", "ক্লাস"] },
+      { id: "cat_sports", name: "Sports", bn: "খেলাধুলা", color: "#EF6C00", subs: ["ক্রিকেট", "ফুটবল", "ব্যাডমিন্টন", "অন্যান্য খেলা"] },
+      { id: "cat_care", name: "Personal Care", bn: "স্বাস্থ্য ও যত্ন", color: "#2E7D32", subs: ["ব্যায়াম", "হাঁটাহাঁটি", "খাবার", "গোসল", "বিশ্রাম"] },
+      { id: "cat_family", name: "Family", bn: "পরিবার", color: "#C99A2E", subs: ["পরিবারের সময়", "পারিবারিক কাজ"] },
+      { id: "cat_mobile", name: "Mobile", bn: "মোবাইল ও স্ক্রিন", color: "#546E7A", subs: ["মোবাইল ব্যবহার", "কম্পিউটার", "ভিডিও/সোশ্যাল"] },
+      { id: "cat_work", name: "Work & Project", bn: "কাজ ও প্রজেক্ট", color: "#1565C0", subs: ["প্রজেক্ট", "ব্যক্তিগত কাজ"] },
+      { id: "cat_other", name: "Other", bn: "অন্যান্য", color: "#78909C", subs: ["অন্যান্য"] }
+    ];
+
+    const WIDGET_ORDER_DEFAULT = ["notices", "quickAdd", "overview", "distribution", "goals", "completion", "timeline"];
+
+    const DEFAULT_SETTINGS = {
+      id: "main_settings",
+      theme: "light",
+      language: "bn",
+      banglaFont: "nikosh",
+      statementMode: "summary",
+      reminderEnabled: true,
+      reminderTime: "22:00",
+      defaultCalendarView: "month",
+      defaultReport: "daily",
+      pinHash: null,
+      widgetOrder: [...WIDGET_ORDER_DEFAULT],
+      widgets: {
+        overview: true,
+        notices: true,
+        distribution: true,
+        timeline: true,
+        goals: true,
+        quickAdd: true,
+        shortcuts: true,
+        completion: true
+      },
+      customButtons: [
+        { id: "cb_1", name: "পড়াশোনা যোগ", icon: "📚", description: "নতুন স্টাডি সেশন খুলুন", destination: "study", actionType: "navigate", position: "Quick Actions", category: "Study", visible: true, color: "#0D7A6B", order: 1 },
+        { id: "cb_2", name: "নামাজের হিসাব", icon: "🕌", description: "ওয়াক্তের নামাজ আপডেট করুন", destination: "prayer", actionType: "navigate", position: "Quick Actions", category: "Prayer", visible: true, color: "#0F294A", order: 2 },
+        { id: "cb_3", name: "ডায়েরি লিখুন", icon: "📓", description: "আজকের ডায়েরি খুলুন", destination: "diary", actionType: "navigate", position: "Dashboard", category: "Diary", visible: true, color: "#B8861B", order: 3 },
+        { id: "cb_4", name: "নতুন নোট", icon: "📝", description: "নোট ও ফাইল সংরক্ষণ করুন", destination: "notes", actionType: "navigate", position: "Notes", category: "Notes", visible: true, color: "#1565C0", order: 4 }
+      ],
+      notices: [
+        {
+          id: "notice_1",
+          title: "রাত ১০টায় দৈনিক হিসাব সম্পন্ন করুন",
+          body: "আজকের নামাজ, পড়াশোনা, ঘুম ও কার্যক্রমের হিসাব আপডেট রাখুন।",
+          priority: "urgent",
+          color: "#B91C1C",
+          startDate: "",
+          endDate: "",
+          enabled: true,
+          archived: false
+        }
+      ]
+    };
+
+    const DEFAULT_PROFILE = {
+      id: "main_profile",
+      name: "Salman Farshi",
+      address: "চিনিশপুর, নরসিংদী, বাংলাদেশ",
+      phone: "",
+      photoData: "",
+      intro: "ব্যক্তিগত সময়, জীবন ও অগ্রগতির ডিজিটাল রেকর্ড",
+      profession: "শিক্ষার্থী / ডেভেলপার",
+      education: "স্নাতক পর্যায়",
+      contact: "https://salmanfarshi1630.github.io/",
+      preferences: "বাংলা ও ইংরেজি • ৩টি বাংলা ফন্ট",
+      description: "প্রতিদিনের সময়, পড়াশোনা, নামাজ, ঘুম ও কাজের নির্ভরযোগ্য হিসাব সংরক্ষণ।",
+      language: "bn",
+      dailyStudyGoalHrs: 4,
+      dailySleepGoalHrs: 7.5,
+      dailyPrayerGoal: 5
+    };
+
+    const NAV_ITEMS = [
+      { id: "dashboard", label: "Dashboard", bn: "হোম ড্যাশবোর্ড", icon: "🏠" },
+      { id: "my_day", label: "My Day", bn: "আজকের দিন", icon: "☀️" },
+      { id: "activity", label: "Activity Tracker", bn: "২৪-ঘণ্টা কার্যক্রম", icon: "⏱️" },
+      { id: "prayer", label: "Prayer & Islamic Life", bn: "নামাজ ও ইসলামি জীবন", icon: "🕌" },
+      { id: "study", label: "Study Management", bn: "পড়াশোনা ব্যবস্থাপনা", icon: "📚" },
+      { id: "private_classes", label: "Private & Classes", bn: "প্রাইভেট ও ক্লাস", icon: "🏫" },
+      { id: "sleep", label: "Sleep Management", bn: "ঘুমের হিসাব", icon: "🛏️" },
+      { id: "health", label: "Health & Personal Care", bn: "স্বাস্থ্য ও যত্ন", icon: "🏃" },
+      { id: "sports", label: "Sports & Entertainment", bn: "খেলাধুলা ও বিনোদন", icon: "🏏" },
+      { id: "projects", label: "Work & Projects", bn: "কাজ ও প্রজেক্ট", icon: "💼" },
+      { id: "tasks", label: "Tasks & Reminders", bn: "টাস্ক ও রিমাইন্ডার", icon: "✅" },
+      { id: "goals", label: "Goals & Habits", bn: "লক্ষ্য ও অভ্যাস", icon: "🎯" },
+      { id: "diary", label: "Daily Diary", bn: "দৈনিক ডায়েরি", icon: "📓" },
+      { id: "notes", label: "Notes & Attachments", bn: "নোট ও ফাইল", icon: "📝" },
+      { id: "calendar", label: "Calendar", bn: "ক্যালেন্ডার", icon: "📅" },
+      { id: "history", label: "My Life History", bn: "জীবনের ইতিহাস", icon: "📜" },
+      { id: "reports", label: "Statements & Reports", bn: "স্টেটমেন্ট ও রিপোর্ট", icon: "📊" },
+      { id: "backup", label: "Backup & Restore", bn: "ব্যাকআপ ও রিস্টোর", icon: "💾" },
+      { id: "profile", label: "Profile", bn: "প্রোফাইল", icon: "👤" },
+      { id: "settings", label: "Settings", bn: "সেটিংস", icon: "⚙️" }
+    ];
+
+    const State = {
+      db: null,
+      route: "dashboard",
+      selectedDate: todayISO(),
+      calYear: new Date().getFullYear(),
+      calMonth: new Date().getMonth(),
+      noteFilter: "",
+      noteFolderFilter: "ALL",
+      showArchivedNotes: false,
+      deferredPrompt: null,
+      waitingSW: null,
+      cache: {},
+      stopwatch: {
+        running: false,
+        paused: false,
+        startMs: null,
+        elapsedMs: 0,
+        timerInterval: null
+      }
+    };
+
+    /* -------------------- Bilingual & Font Helpers -------------------- */
+    function isEn() {
+      return getSettings().language === "en";
+    }
+
+    function t(bnText, enText) {
+      return isEn() ? enText : bnText;
+    }
+
+    function getFontStackForKey(fontKey) {
+      if (fontKey === "noto") return '"Noto Sans Bengali", "Nikosh", "Inter", sans-serif';
+      if (fontKey === "hind") return '"Hind Siliguri", "Nikosh", "Inter", sans-serif';
+      return '"Nikosh", "Kalpurush", "SolaimanLipi", "Inter", sans-serif';
+    }
+
+    function applyLanguageAndFont() {
+      const s = getSettings();
+      const lang = s.language === "en" ? "en" : "bn";
+      const font = ["nikosh", "noto", "hind"].includes(s.banglaFont) ? s.banglaFont : "nikosh";
+      const stack = getFontStackForKey(font);
+
+      document.documentElement.setAttribute("lang", lang);
+      document.documentElement.setAttribute("data-bn-font", font);
+      document.documentElement.style.setProperty("--active-font-stack", stack);
+      document.body.style.fontFamily = stack;
+
+      const sub = document.getElementById("brandSubtitle");
+      if (sub) sub.textContent = t("আমার জীবন, আমার সময়, আমার প্রতিদিনের হিসাব", "Personal Time, Life & Statement");
+
+      const searchIn = document.getElementById("globalSearchInput");
+      if (searchIn) searchIn.placeholder = t("খুঁজুন...", "Search...");
+
+      const instBtn = document.getElementById("installPwaBtn");
+      if (instBtn) instBtn.textContent = t("📲 অ্যাপ ইনস্টল", "📲 Install App");
+
+      const nightBtn = document.getElementById("nightReviewBtn");
+      if (nightBtn) nightBtn.textContent = t("🌙 রাত ১০টা", "🌙 10 PM");
+
+      if (document.getElementById("bn_home")) document.getElementById("bn_home").textContent = t("হোম", "Home");
+      if (document.getElementById("bn_day")) document.getElementById("bn_day").textContent = t("আজকের দিন", "My Day");
+      if (document.getElementById("bn_act")) document.getElementById("bn_act").textContent = t("কার্যক্রম", "Activity");
+      if (document.getElementById("bn_rep")) document.getElementById("bn_rep").textContent = t("স্টেটমেন্ট", "Statement");
+      if (document.getElementById("bn_prof")) document.getElementById("bn_prof").textContent = t("প্রোফাইল", "Profile");
+    }
+
+    async function previewBanglaFontChange(fontKey) {
+      const valid = ["nikosh", "noto", "hind"].includes(fontKey) ? fontKey : "nikosh";
+      const s = { ...getSettings(), banglaFont: valid };
+      await dbPut("settings", s);
+      applyLanguageAndFont();
+      renderCurrentView();
+      const names = { nikosh: "Nikosh", noto: "Noto Sans Bengali", hind: "Hind Siliguri" };
+      showToast(`${t("বাংলা ফন্ট পরিবর্তিত হয়েছে", "Bangla font changed")}: ${names[valid]}`);
+    }
+
+    /* -------------------- Date, Time & Digit Helpers -------------------- */
+    function todayISO() { return toISO(new Date()); }
+
+    function toISO(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function fmtNum(val) {
+      const s = String(val);
+      if (isEn()) return s;
+      const map = ["০", "১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯"];
+      return s.replace(/\d/g, d => map[Number(d)]);
+    }
+
+    function formatWeekday(dateStr) {
+      const bnDays = ["রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার"];
+      const enDays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+      const d = new Date(dateStr + "T12:00:00");
+      return isEn() ? (enDays[d.getDay()] || "") : (bnDays[d.getDay()] || "");
+    }
+
+    function formatDateNice(dateStr) {
+      const bnMonths = ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"];
+      const enMonths = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+      const [y, m, day] = dateStr.split("-");
+      if (isEn()) return `${enMonths[Number(m) - 1]} ${Number(day)}, ${y}`;
+      return `${fmtNum(Number(day))} ${bnMonths[Number(m) - 1]} ${fmtNum(y)}`;
+    }
+
+    function getBanglaCalendarDate(dateStr) {
+      const d = new Date(dateStr + "T12:00:00");
+      const gy = d.getFullYear();
+      const gm = d.getMonth() + 1;
+      const gd = d.getDate();
+      const isLeap = (gy % 4 === 0 && gy % 100 !== 0) || (gy % 400 === 0);
+      const febLen = isLeap ? 29 : 28;
+      const gMonthDays = [31, febLen, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+      let dayOfYear = 0;
+      for (let i = 0; i < gm - 1; i++) dayOfYear += gMonthDays[i];
+      dayOfYear += gd;
+
+      const boishakhStart = isLeap ? 105 : 104;
+      const bnMonths = ["বৈশাখ", "জ্যৈষ্ঠ", "আষাঢ়", "শ্রাবণ", "ভাদ্র", "আশ্বিন", "কার্তিক", "অগ্রায়ণ", "পৌষ", "মাঘ", "ফাল্গুন", "চৈত্র"];
+      const bnMonthLens = [31, 31, 31, 31, 31, 30, 30, 30, 30, 30, febLen, 30];
+
+      let bnYear = dayOfYear >= boishakhStart ? gy - 593 : gy - 594;
+      let offset = dayOfYear >= boishakhStart
+        ? dayOfYear - boishakhStart
+        : (isLeap ? 366 : 365) - boishakhStart + dayOfYear;
+
+      let mIdx = 0;
+      while (mIdx < 11 && offset >= bnMonthLens[mIdx]) {
+        offset -= bnMonthLens[mIdx];
+        mIdx++;
+      }
+      return `${fmtNum(offset + 1)} ${bnMonths[mIdx]} ${fmtNum(bnYear)}`;
+    }
+
+    function calcMinutesBetween(startHHMM, endHHMM) {
+      if (!startHHMM || !endHHMM) return 0;
+      const [sh, sm] = startHHMM.split(":").map(Number);
+      const [eh, em] = endHHMM.split(":").map(Number);
+      let sMin = sh * 60 + sm;
+      let eMin = eh * 60 + em;
+      if (eMin < sMin) eMin += 24 * 60;
+      return Math.max(0, eMin - sMin);
+    }
+
+    function formatDuration(mins) {
+      const total = Math.max(0, Math.round(mins || 0));
+      const h = Math.floor(total / 60);
+      const m = total % 60;
+      if (isEn()) {
+        if (h === 0) return `${m}m`;
+        if (m === 0) return `${h}h`;
+        return `${h}h ${m}m`;
+      }
+      if (h === 0) return `${fmtNum(m)} মি.`;
+      if (m === 0) return `${fmtNum(h)} ঘণ্টা`;
+      return `${fmtNum(h)} ঘণ্টা ${fmtNum(m)} মি.`;
+    }
+
+    function formatHrs(mins) {
+      return (Math.max(0, mins || 0) / 60).toFixed(1);
+    }
+
+    function uid(prefix = "rec") {
+      return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+    }
+
+    async function hashPin(pin) {
+      const enc = new TextEncoder().encode(String(pin));
+      const buf = await crypto.subtle.digest("SHA-256", enc);
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function showToast(msg) {
+      const wrap = document.getElementById("toastWrap");
+      const div = document.createElement("div");
+      div.className = "toast";
+      div.textContent = msg;
+      wrap.appendChild(div);
+      setTimeout(() => div.remove(), 3200);
+    }
+
+    function openModal(title, htmlContent) {
+      document.getElementById("modalTitle").textContent = title;
+      document.getElementById("modalBody").innerHTML = htmlContent;
+      document.getElementById("modalBackdrop").classList.add("open");
+    }
+
+    function closeModal() {
+      document.getElementById("modalBackdrop").classList.remove("open");
+    }
+
+    /* -------------------- IndexedDB Engine -------------------- */
+    function initDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          STORES.forEach(storeName => {
+            if (!db.objectStoreNames.contains(storeName)) {
+              const store = db.createObjectStore(storeName, { keyPath: "id" });
+              if (store.createIndex) {
+                store.createIndex("date", "date", { unique: false });
+                store.createIndex("category", "category", { unique: false });
+              }
+            }
+          });
+        };
+        req.onsuccess = async (e) => {
+          State.db = e.target.result;
+          await seedDefaultsIfNeeded();
+          await refreshAllCache();
+          resolve(State.db);
+        };
+        req.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    function dbPut(storeName, item) {
+      return new Promise((resolve, reject) => {
+        const now = new Date().toISOString();
+        const record = {
+          ...item,
+          id: item.id || uid(storeName),
+          createdAt: item.createdAt || now,
+          updatedAt: now
+        };
+        const tx = State.db.transaction(storeName, "readwrite");
+        const req = tx.objectStore(storeName).put(record);
+        req.onsuccess = async () => {
+          await refreshStoreCache(storeName);
+          resolve(record);
+        };
+        req.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    function dbDelete(storeName, id) {
+      return new Promise((resolve, reject) => {
+        const tx = State.db.transaction(storeName, "readwrite");
+        const req = tx.objectStore(storeName).delete(id);
+        req.onsuccess = async () => {
+          await refreshStoreCache(storeName);
+          resolve(true);
+        };
+        req.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    function dbClearStore(storeName) {
+      return new Promise((resolve, reject) => {
+        const tx = State.db.transaction(storeName, "readwrite");
+        const req = tx.objectStore(storeName).clear();
+        req.onsuccess = () => resolve(true);
+        req.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    function dbGetAll(storeName) {
+      return new Promise((resolve, reject) => {
+        const tx = State.db.transaction(storeName, "readonly");
+        const req = tx.objectStore(storeName).getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    async function refreshStoreCache(storeName) {
+      State.cache[storeName] = await dbGetAll(storeName);
+    }
+
+    async function refreshAllCache() {
+      for (const s of STORES) {
+        State.cache[s] = await dbGetAll(s);
+      }
+    }
+
+    async function seedDefaultsIfNeeded() {
+      const existingSettings = await dbGetAll("settings");
+      if (!existingSettings.find(s => s.id === "main_settings")) {
+        await dbPut("settings", DEFAULT_SETTINGS);
+      }
+      const existingProfile = await dbGetAll("profile");
+      if (!existingProfile.find(p => p.id === "main_profile")) {
+        await dbPut("profile", DEFAULT_PROFILE);
+      }
+      const existingCats = await dbGetAll("categories");
+      if (existingCats.length === 0) {
+        for (const c of DEFAULT_CATEGORIES) {
+          await dbPut("categories", c);
+        }
+      }
+      const existingMeta = await dbGetAll("app_metadata");
+      if (!existingMeta.find(m => m.id === "meta_info")) {
+        await dbPut("app_metadata", { id: "meta_info", appName: "Time Tracker", version: "2.4.0", schemaVersion: DB_VERSION });
+      }
+    }
+
+    function getSettings() {
+      const raw = State.cache.settings?.find(s => s.id === "main_settings");
+      return {
+        ...DEFAULT_SETTINGS,
+        ...(raw || {}),
+        widgets: { ...DEFAULT_SETTINGS.widgets, ...(raw?.widgets || {}) },
+        widgetOrder: Array.isArray(raw?.widgetOrder) && raw.widgetOrder.length ? raw.widgetOrder : [...WIDGET_ORDER_DEFAULT],
+        customButtons: Array.isArray(raw?.customButtons) ? raw.customButtons : [...DEFAULT_SETTINGS.customButtons],
+        notices: Array.isArray(raw?.notices) ? raw.notices : [...DEFAULT_SETTINGS.notices]
+      };
+    }
+
+    function getProfile() {
+      return { ...DEFAULT_PROFILE, ...(State.cache.profile?.find(p => p.id === "main_profile") || {}) };
+    }
+
+    function getCategories() {
+      return State.cache.categories?.length ? State.cache.categories : DEFAULT_CATEGORIES;
+    }
+
+    /* -------------------- 24-Hour Analytics & Overlap Engine -------------------- */
+    function computeDayAnalytics(dateStr) {
+      const acts = (State.cache.activities || []).filter(a => a.date === dateStr);
+      const studySessions = (State.cache.study_sessions || []).filter(s => s.date === dateStr);
+      const sleepRecs = (State.cache.sleep_records || []).filter(r => r.date === dateStr);
+      const prayers = (State.cache.prayers || []).filter(p => p.date === dateStr);
+
+      const intervals = [];
+      const catMinutes = {};
+      const allCats = ["Study", "Sleep", "Prayer", "Private", "Sports", "Personal Care", "Family", "Mobile", "Work & Project", "Other"];
+      allCats.forEach(c => { catMinutes[c] = 0; });
+
+      const addItemTime = (cat, startStr, endStr, fallbackMins) => {
+        const key = allCats.includes(cat) ? cat : "Other";
+        let mins = Number(fallbackMins) || 0;
+        if (startStr && endStr) {
+          mins = calcMinutesBetween(startStr, endStr);
+        }
+        catMinutes[key] += mins;
+
+        if (startStr && endStr) {
+          const [sh, sm] = startStr.split(":").map(Number);
+          let s = sh * 60 + sm;
+          let e = s + mins;
+          if (e <= 1440) {
+            intervals.push({ start: s, end: e, cat: key });
+          } else {
+            intervals.push({ start: s, end: 1440, cat: key });
+            intervals.push({ start: 0, end: e - 1440, cat: key });
+          }
+        }
+      };
+
+      acts.forEach(a => addItemTime(a.category, a.startTime, a.endTime, a.duration));
+      studySessions.forEach(s => {
+        const dup = acts.some(a => a.category === "Study" && a.startTime === s.startTime && a.endTime === s.endTime);
+        if (!dup) addItemTime("Study", s.startTime, s.endTime, s.duration);
+      });
+      sleepRecs.forEach(r => {
+        const dup = acts.some(a => a.category === "Sleep" && a.startTime === r.sleepTime && a.endTime === r.wakeTime);
+        if (!dup) addItemTime("Sleep", r.sleepTime, r.wakeTime, r.duration);
+      });
+
+      const sorted = [...intervals].sort((a, b) => a.start - b.start);
+      let mergedMins = 0;
+      let overlapMins = 0;
+      if (sorted.length > 0) {
+        let curStart = sorted[0].start;
+        let curEnd = sorted[0].end;
+        for (let i = 1; i < sorted.length; i++) {
+          const item = sorted[i];
+          if (item.start < curEnd) {
+            const ovEnd = Math.min(curEnd, item.end);
+            if (ovEnd > item.start) overlapMins += (ovEnd - item.start);
+            curEnd = Math.max(curEnd, item.end);
+          } else {
+            mergedMins += (curEnd - curStart);
+            curStart = item.start;
+            curEnd = item.end;
+          }
+        }
+        mergedMins += (curEnd - curStart);
+      }
+
+      const rawTotal = Object.values(catMinutes).reduce((acc, v) => acc + v, 0);
+      const effectiveLogged = intervals.length > 0 ? Math.min(1440, mergedMins) : Math.min(1440, rawTotal);
+      const untrackedMins = Math.max(0, 1440 - effectiveLogged);
+
+      return {
+        date: dateStr,
+        activities: acts,
+        catMinutes,
+        rawTotal,
+        effectiveLogged,
+        overlapMins,
+        untrackedMins,
+        completedTasks: acts.filter(a => a.status === "Completed").length,
+        pendingTasks: acts.filter(a => a.status !== "Completed").length,
+        prayedCount: prayers.filter(p => p.performed).length,
+        studyMins: catMinutes["Study"],
+        sleepMins: catMinutes["Sleep"],
+        prayerMins: catMinutes["Prayer"],
+        privateMins: catMinutes["Private"],
+        sportsMins: catMinutes["Sports"],
+        mobileMins: catMinutes["Mobile"],
+        familyMins: catMinutes["Family"],
+        personalWorkMins: (catMinutes["Work & Project"] || 0) + (catMinutes["Personal Care"] || 0)
+      };
+    }
+
+    function detectOverlaps(dateStr, startStr, endStr, excludeId = null) {
+      if (!startStr || !endStr) return [];
+      const dur = calcMinutesBetween(startStr, endStr);
+      if (dur <= 0) return [];
+      const [sh, sm] = startStr.split(":").map(Number);
+      const newStart = sh * 60 + sm;
+      const newEnd = newStart + dur;
+
+      const dayActs = (State.cache.activities || []).filter(a => a.date === dateStr && a.id !== excludeId && a.startTime && a.endTime);
+      return dayActs.filter(a => {
+        const aDur = calcMinutesBetween(a.startTime, a.endTime);
+        const [ash, asm] = a.startTime.split(":").map(Number);
+        const aStart = ash * 60 + asm;
+        const aEnd = aStart + aDur;
+        return newStart < aEnd && newEnd > aStart;
+      });
+    }
+
+    /* -------------------- Navigation & Custom Buttons -------------------- */
+    function buildNavigation() {
+      const nav = document.getElementById("navList");
+      nav.innerHTML = NAV_ITEMS.map(item => `
+        <button class="nav-item ${State.route === item.id ? "active" : ""}" data-route="${item.id}" onclick="navigate('${item.id}')">
+          <span>${item.icon}</span>
+          <span>${isEn() ? item.label : item.bn}</span>
+        </button>
+      `).join("");
+    }
+
+    function toggleSidebar() {
+      document.getElementById("sidebar").classList.toggle("open");
+    }
+
+    function navigate(route, dateOverride = null) {
+      State.route = route;
+      if (dateOverride) State.selectedDate = dateOverride;
+      document.getElementById("sidebar").classList.remove("open");
+
+      document.querySelectorAll(".nav-item").forEach(el => {
+        el.classList.toggle("active", el.dataset.route === route);
+      });
+      document.querySelectorAll(".bottom-btn").forEach(el => {
+        el.classList.toggle("active", el.dataset.route === route);
+      });
+
+      const meta = NAV_ITEMS.find(n => n.id === route) || NAV_ITEMS[0];
+      document.getElementById("pageTitle").textContent = `${meta.icon} Time Tracker — ${isEn() ? meta.label : meta.bn}`;
+      renderCurrentView();
+      document.getElementById("viewMount")?.focus();
+    }
+
+    async function quickToggleLanguage() {
+      const s = { ...getSettings() };
+      s.language = s.language === "en" ? "bn" : "en";
+      await dbPut("settings", s);
+      applyLanguageAndFont();
+      buildNavigation();
+      const meta = NAV_ITEMS.find(n => n.id === State.route) || NAV_ITEMS[0];
+      document.getElementById("pageTitle").textContent = `${meta.icon} Time Tracker — ${isEn() ? meta.label : meta.bn}`;
+      renderCurrentView();
+      showToast(isEn() ? "Switched to English" : "বাংলা ভাষায় পরিবর্তন করা হয়েছে");
+    }
+
+    function renderCustomButtonsFor(positions = ["Quick Actions", "Dashboard"]) {
+      const s = getSettings();
+      const btns = (s.customButtons || [])
+        .filter(b => b.visible !== false && positions.includes(b.position || "Quick Actions"))
+        .sort((a, b) => (a.order || 99) - (b.order || 99));
+      if (!btns.length) return "";
+      return `
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+          ${btns.map(b => `
+            <button type="button" class="btn btn-sm" style="border-color:${escapeAttr(b.color || "var(--border)")};" title="${escapeAttr(b.description || b.name)}" onclick="executeCustomButton('${b.id}')">
+              <span>${escapeHtml(b.icon || "⚡")}</span>
+              <span>${escapeHtml(b.name)}</span>
+            </button>
+          `).join("")}
+        </div>
+      `;
+    }
+
+    function executeCustomButton(id) {
+      const s = getSettings();
+      const btn = (s.customButtons || []).find(b => b.id === id);
+      if (!btn) return;
+      if (btn.actionType === "review") openDailyReviewModal();
+      else if (btn.actionType === "share") openUniversalShareModal("app");
+      else if (btn.actionType === "quick_activity") quickAddActivity();
+      else navigate(btn.destination || "dashboard");
+    }
+
+    function renderCurrentView() {
+      const container = document.getElementById("viewMount");
+      switch (State.route) {
+        case "dashboard": container.innerHTML = renderDashboard(); break;
+        case "my_day": container.innerHTML = renderMyDay(); break;
+        case "activity": container.innerHTML = renderActivityTracker(); break;
+        case "prayer": container.innerHTML = renderPrayerModule(); break;
+        case "study": container.innerHTML = renderStudyModule(); break;
+        case "private_classes": container.innerHTML = renderPrivateClasses(); break;
+        case "sleep": container.innerHTML = renderSleepModule(); break;
+        case "health": container.innerHTML = renderSimpleCategoryModule("Personal Care", t("স্বাস্থ্য ও ব্যক্তিগত যত্ন", "Health & Personal Care"), ["হাঁটাহাঁটি", "ব্যায়াম", "পানি পান", "খাবারের সময়", "গোসল", "ব্যক্তিগত পরিচ্ছন্নতা", "বিশ্রাম", "বাইরে যাওয়া"]); break;
+        case "sports": container.innerHTML = renderSimpleCategoryModule("Sports", t("খেলাধুলা ও বিনোদন", "Sports & Entertainment"), ["ক্রিকেট", "ফুটবল", "ব্যাডমিন্টন", "অন্যান্য খেলা", "বন্ধুদের সঙ্গে সময়", "বিনোদন", "ভিডিও দেখা", "সোশ্যাল মিডিয়া", "মোবাইল ব্যবহার", "কম্পিউটার ব্যবহার"]); break;
+        case "projects": container.innerHTML = renderProjectsModule(); break;
+        case "tasks": container.innerHTML = renderTasksModule(); break;
+        case "goals": container.innerHTML = renderGoalsHabitsModule(); break;
+        case "diary": container.innerHTML = renderDiaryModule(); break;
+        case "notes": container.innerHTML = renderNotesModule(); break;
+        case "calendar": container.innerHTML = renderCalendarModule(); break;
+        case "history": container.innerHTML = renderHistoryModule(); break;
+        case "reports": container.innerHTML = renderReportsModule(); break;
+        case "backup": container.innerHTML = renderBackupModule(); break;
+        case "profile": container.innerHTML = renderProfileModule(); break;
+        case "settings": container.innerHTML = renderSettingsModule(); break;
+        default: container.innerHTML = renderDashboard();
+      }
+      updateLiveClock();
+    }
+
+    function renderBismillahBanner(dateStr = todayISO(), showMainTitle = false) {
+      const p = getProfile();
+      return `
+        <div class="bismillah-card">
+          <div class="bismillah-ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+          <div class="date-meta">
+            <span>📅 <strong>${formatDateNice(dateStr)}</strong> (${dateStr})</span>
+            <span>🗓️ ${getBanglaCalendarDate(dateStr)}</span>
+            <span>☀️ ${formatWeekday(dateStr)}</span>
+          </div>
+          <div id="liveClockBadge" class="clock-badge">🕒 --:--:--</div>
+        </div>
+        ${showMainTitle ? `
+          <div class="dash-hero-strip">
+            <div>
+              <h1 class="page-main-heading" style="margin-bottom:2px;">Time Tracker</h1>
+              <div style="font-size:var(--fs-sm);color:var(--muted);">${t("স্বাগতম", "Welcome")}, <strong>${escapeHtml(p.name)}</strong> • ${t("প্রতিদিনের সময়, পড়াশোনা, নামাজ ও স্টেটমেন্টের হিসাব", "Daily time, study, prayer & statement dashboard")}</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-sm btn-primary" onclick="quickAddActivity()">+ ${t("কার্যক্রম যোগ", "Add Activity")}</button>
+              <button class="btn btn-sm btn-teal" onclick="navigate('reports')">📊 ${t("স্টেটমেন্ট", "Statement")}</button>
+            </div>
+          </div>
+        ` : ""}
+      `;
+    }
+
+    /* -------------------- HOME DASHBOARD -------------------- */
+    function renderDashboard() {
+      const d = todayISO();
+      const s = getSettings();
+      const p = getProfile();
+      const stats = computeDayAnalytics(d);
+      const diaryToday = (State.cache.diary_entries || []).find(x => x.date === d);
+      const dayPrayers = (State.cache.prayers || []).filter(x => x.date === d);
+      const pendingTasks = (State.cache.tasks || []).filter(t => t.status !== "Completed");
+      const studySessionsToday = (State.cache.study_sessions || []).filter(x => x.date === d);
+
+      const activeNotices = (s.notices || []).filter(n => {
+        if (!n.enabled || n.archived) return false;
+        if (n.startDate && d < n.startDate) return false;
+        if (n.endDate && d > n.endDate) return false;
+        return true;
+      });
+
+      const studyGoalMins = (p.dailyStudyGoalHrs || 4) * 60;
+      const sleepGoalMins = (p.dailySleepGoalHrs || 7.5) * 60;
+      const studyPct = Math.min(100, Math.round((stats.studyMins / Math.max(1, studyGoalMins)) * 100));
+      const sleepPct = Math.min(100, Math.round((stats.sleepMins / Math.max(1, sleepGoalMins)) * 100));
+      const prayerPct = Math.min(100, Math.round((stats.prayedCount / 5) * 100));
+
+      const completionChecks = [
+        stats.activities.length > 0,
+        stats.prayedCount > 0,
+        stats.studyMins > 0,
+        stats.sleepMins > 0,
+        Boolean(diaryToday)
+      ];
+      const completionScore = Math.round((completionChecks.filter(Boolean).length / completionChecks.length) * 100);
+
+      const widgetBlocks = {
+        notices: s.widgets?.notices !== false && activeNotices.length ? `
+          <div aria-label="Notice Board">
+            ${activeNotices.map(n => {
+              const pri = n.priority || "normal";
+              const icon = pri === "urgent" ? "🚨" : pri === "important" ? "📌" : "ℹ️";
+              return `
+                <div class="notice-banner ${pri}">
+                  <div>
+                    <strong>${icon} ${escapeHtml(n.title)}</strong>
+                    <div style="font-size:var(--fs-sm);">${escapeHtml(n.body)}</div>
+                  </div>
+                  <span class="badge ${pri === "urgent" ? "err" : "warn"}">${pri}</span>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        ` : "",
+
+        quickAdd: s.widgets?.quickAdd !== false ? `
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">⚡ ${t("দ্রুত শর্টকাট", "Quick Shortcuts")}</h2>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-sm btn-primary" onclick="quickAddActivity()">+ ${t("নতুন কার্যক্রম", "New Activity")}</button>
+                <button class="btn btn-sm btn-teal" onclick="navigate('study')">📚 ${t("পড়াশোনা", "Study")}</button>
+                <button class="btn btn-sm" onclick="navigate('prayer')">🕌 ${t("নামাজ", "Prayer")}</button>
+                <button class="btn btn-sm" onclick="navigate('diary')">📓 ${t("ডায়েরি", "Diary")}</button>
+                <button class="btn btn-sm" onclick="navigate('notes')">📝 ${t("নোট", "Notes")}</button>
+                <button class="btn btn-sm" onclick="navigate('tasks')">✅ ${t("টাস্ক", "Tasks")}</button>
+                <button class="btn btn-sm" onclick="navigate('calendar')">📅 ${t("ক্যালেন্ডার", "Calendar")}</button>
+                <button class="btn btn-sm" onclick="openDashboardCustomizeModal()">🎛️ ${t("উইজেট", "Widgets")}</button>
+              </div>
+            </div>
+            ${s.widgets?.shortcuts !== false ? renderCustomButtonsFor(["Quick Actions", "Dashboard"]) : ""}
+          </div>
+        ` : "",
+
+        overview: s.widgets?.overview !== false ? `
+          <div class="grid-4">
+            <div class="stat-box accent-navy">
+              <div class="stat-label">${t("আজকের মোট রেকর্ডকৃত সময়", "Total Logged Today")}</div>
+              <div class="stat-value">${formatDuration(stats.effectiveLogged)}</div>
+              <div class="stat-sub">${t("অবশিষ্ট", "Untracked")}: ${formatDuration(stats.untrackedMins)}</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">${t("পড়াশোনার সময়", "Study Time")}</div>
+              <div class="stat-value">${formatDuration(stats.studyMins)}</div>
+              <div class="stat-sub">${t("লক্ষ্য", "Goal")}: ${fmtNum(p.dailyStudyGoalHrs)}h (${fmtNum(studyPct)}%)</div>
+            </div>
+            <div class="stat-box accent-blue">
+              <div class="stat-label">${t("ঘুম ও ইবাদত", "Sleep & Prayer")}</div>
+              <div class="stat-value">${formatDuration(stats.sleepMins)}</div>
+              <div class="stat-sub">${t("ইবাদত", "Prayer")}: ${formatDuration(stats.prayerMins)} • ${fmtNum(stats.prayedCount)}/5</div>
+            </div>
+            <div class="stat-box accent-gold">
+              <div class="stat-label">${t("ব্যক্তিগত কাজ ও তালিকা", "Work & Tasks")}</div>
+              <div class="stat-value">${formatDuration(stats.personalWorkMins)}</div>
+              <div class="stat-sub">${t("কাজ", "Items")}: ${fmtNum(stats.activities.length)} • ${t("বাকি টাস্ক", "Pending")}: ${fmtNum(pendingTasks.length)}</div>
+            </div>
+          </div>
+        ` : "",
+
+        distribution: s.widgets?.distribution !== false ? `
+          <div class="grid-3">
+            <div class="card" style="margin-bottom:0;">
+              <div class="card-header">
+                <h2 class="card-title">🕌 ${t("নামাজের সারসংক্ষেপ", "Prayer Overview")}</h2>
+                <button class="btn btn-sm" onclick="navigate('prayer')">${t("হিসাব দিন", "Update")}</button>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:var(--fs-sm);">
+                <span>${t("আজকের নামাজ", "Today's Prayer")} (${fmtNum(stats.prayedCount)}/5)</span>
+                <strong>${fmtNum(prayerPct)}%</strong>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:${prayerPct}%;"></div></div>
+              <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;font-size:var(--fs-sm);">
+                ${["ফজর", "যোহর", "আসর", "মাগরিব", "এশা"].map(w => {
+                  const done = dayPrayers.some(pr => pr.waqt === w && pr.performed);
+                  return `<span class="badge ${done ? "" : "warn"}">${w} ${done ? "✓" : "•"}</span>`;
+                }).join("")}
+              </div>
+            </div>
+
+            <div class="card" style="margin-bottom:0;">
+              <div class="card-header">
+                <h2 class="card-title">📚 ${t("পড়াশোনার সারসংক্ষেপ", "Study Overview")}</h2>
+                <button class="btn btn-sm" onclick="navigate('study')">${t("বিস্তারিত", "Details")}</button>
+              </div>
+              <div style="font-size:var(--fs-sm);color:var(--muted);margin-bottom:6px;">
+                ${t("সেশন", "Sessions")}: <strong>${fmtNum(studySessionsToday.length)}</strong> • ${t("মোট", "Total")}: <strong>${formatDuration(stats.studyMins)}</strong>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:${studyPct}%;"></div></div>
+            </div>
+
+            <div class="card" style="margin-bottom:0;">
+              <div class="card-header">
+                <h2 class="card-title">🛏️ ${t("ঘুম ও সময়ের হিসাব", "Sleep & Time")}</h2>
+                <button class="btn btn-sm" onclick="navigate('sleep')">${t("ঘুম যোগ", "Add Sleep")}</button>
+              </div>
+              <div style="font-size:var(--fs-sm);color:var(--muted);margin-bottom:6px;">
+                ${t("ঘুম", "Sleep")}: <strong>${formatDuration(stats.sleepMins)}</strong> • ${t("অবশিষ্ট", "Left")}: <strong>${formatDuration(stats.untrackedMins)}</strong>
+              </div>
+              <div class="bar-track"><div class="bar-fill" style="width:${sleepPct}%;"></div></div>
+            </div>
+          </div>
+        ` : "",
+
+        goals: s.widgets?.goals !== false ? `
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">🎯 ${t("লক্ষ্য ও অভ্যাস", "Goals & Habits")}</h2>
+              <button class="btn btn-sm" onclick="navigate('goals')">${t("লক্ষ্য ও অভ্যাস", "Manage")}</button>
+            </div>
+            <div style="font-size:var(--fs-sm);">
+              ${t("বাকি টাস্ক", "Pending tasks")}: <strong>${fmtNum(pendingTasks.length)}</strong> • ${t("লক্ষ্য", "Goals")}: <strong>${fmtNum((State.cache.goals || []).length)}</strong> • ${t("অভ্যাস", "Habits")}: <strong>${fmtNum((State.cache.habits || []).length)}</strong>
+            </div>
+          </div>
+        ` : "",
+
+        completion: s.widgets?.completion !== false ? `
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">✅ ${t("দৈনিক রিভিউ ও পূর্ণতা", "Daily Review Score")}: ${fmtNum(completionScore)}%</h2>
+              <button class="btn btn-sm btn-gold" onclick="openDailyReviewModal()">🌙 ${t("রিভিউ খুলুন", "Open Review")}</button>
+            </div>
+            <div class="bar-track"><div class="bar-fill" style="width:${completionScore}%;"></div></div>
+          </div>
+        ` : "",
+
+        timeline: s.widgets?.timeline !== false ? `
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">🕒 ${t("আজকের টাইমলাইন", "Today's Timeline")}</h2>
+              <button class="btn btn-sm" onclick="openUniversalShareModal('daily_summary')">📤 ${t("শেয়ার", "Share")}</button>
+            </div>
+            ${stats.activities.length
+              ? [...stats.activities].sort((a, b) => (a.startTime || "").localeCompare(b.startTime || "")).map(a => `
+                  <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);gap:8px;">
+                    <div style="min-width:0;">
+                      <span class="badge">${escapeHtml(a.category)}</span>
+                      <strong>${escapeHtml(a.name)}</strong>
+                      <div style="font-size:var(--fs-sm);color:var(--muted);">${a.startTime || "--"} – ${a.endTime || "--"} (${formatDuration(a.duration)})</div>
+                    </div>
+                    <span class="badge ${a.status === "Completed" ? "" : "warn"}">${escapeHtml(a.status || "Pending")}</span>
+                  </div>
+                `).join("")
+              : `<p style="color:var(--muted);font-size:var(--fs-sm);margin:0;">${t("আজকের কোনো কার্যক্রম এখনো রেকর্ড হয়নি।", "No activities logged today yet.")}</p>`}
+          </div>
+        ` : ""
+      };
+
+      return `
+        ${renderBismillahBanner(d, true)}
+        ${s.widgetOrder.map(key => widgetBlocks[key] || "").join("")}
+      `;
+    }
+
+    function openDashboardCustomizeModal() {
+      const s = getSettings();
+      const labels = {
+        notices: t("জরুরি নোটিশ বোর্ড", "Notice Board"),
+        quickAdd: t("দ্রুত শর্টকাট", "Quick Shortcuts"),
+        overview: t("আজকের সারসংক্ষেপ", "Today's Overview"),
+        distribution: t("নামাজ, পড়া ও ঘুম", "Prayer, Study & Sleep"),
+        goals: t("লক্ষ্য ও অভ্যাস", "Goals & Habits"),
+        completion: t("দৈনিক রিভিউ পূর্ণতা", "Daily Completion"),
+        timeline: t("আজকের টাইমলাইন", "Today's Timeline")
+      };
+      openModal(t("ড্যাশবোর্ড উইজেট সাজান", "Customize Dashboard Widgets"), `
+        <form onsubmit="saveDashboardWidgetPrefs(event)">
+          ${s.widgetOrder.map((key, idx) => `
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);">
+              <label style="display:flex;align-items:center;gap:8px;margin:0;">
+                <input type="checkbox" name="show_${key}" ${s.widgets[key] !== false ? "checked" : ""} />
+                <strong>${labels[key] || key}</strong>
+              </label>
+              <div style="display:flex;gap:4px;">
+                <button type="button" class="btn btn-sm" onclick="moveWidget('${key}', -1)" ${idx === 0 ? "disabled" : ""}>↑</button>
+                <button type="button" class="btn btn-sm" onclick="moveWidget('${key}', 1)" ${idx === s.widgetOrder.length - 1 ? "disabled" : ""}>↓</button>
+              </div>
+            </div>
+          `).join("")}
+          <button type="submit" class="btn btn-primary" style="width:100%;margin-top:14px;">${t("সংরক্ষণ করুন", "Save")}</button>
+        </form>
+      `);
+    }
+
+    async function moveWidget(key, dir) {
+      const s = { ...getSettings(), widgetOrder: [...getSettings().widgetOrder] };
+      const idx = s.widgetOrder.indexOf(key);
+      const target = idx + dir;
+      if (idx < 0 || target < 0 || target >= s.widgetOrder.length) return;
+      const [item] = s.widgetOrder.splice(idx, 1);
+      s.widgetOrder.splice(target, 0, item);
+      await dbPut("settings", s);
+      openDashboardCustomizeModal();
+    }
+
+    async function saveDashboardWidgetPrefs(e) {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      const s = { ...getSettings(), widgets: { ...getSettings().widgets } };
+      s.widgetOrder.forEach(key => { s.widgets[key] = Boolean(f.get(`show_${key}`)); });
+      await dbPut("settings", s);
+      closeModal();
+      showToast(t("উইজেট সেটিংস সংরক্ষিত হয়েছে", "Widget preferences saved"));
+      renderCurrentView();
+    }
+
+    function quickAddActivity() {
+      openModal(t("দ্রুত নতুন কার্যক্রম যোগ করুন", "Quick Add Activity"), `
+        <form onsubmit="saveQuickActivity(event)">
+          <div class="field"><label>${t("কাজের নাম *", "Activity Name *")}</label><input name="name" required placeholder="${t("যেমন: গণিত অনুশীলন", "e.g., Math Practice")}" /></div>
+          <div class="form-grid">
+            <div class="field"><label>${t("তারিখ", "Date")}</label><input type="date" name="date" value="${todayISO()}" required /></div>
+            <div class="field"><label>${t("ক্যাটাগরি", "Category")}</label>
+              <select name="category">
+                ${getCategories().map(c => `<option value="${c.name}">${isEn() ? c.name : c.bn + " (" + c.name + ")"}</option>`).join("")}
+              </select>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="field"><label>${t("শুরু", "Start")}</label><input type="time" name="startTime" value="08:00" /></div>
+            <div class="field"><label>${t("শেষ", "End")}</label><input type="time" name="endTime" value="09:00" /></div>
+          </div>
+          <div class="field"><label>${t("স্ট্যাটাস", "Status")}</label>
+            <select name="status"><option value="Completed">Completed</option><option value="Pending">Pending</option><option value="In Progress">In Progress</option></select>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">${t("সংরক্ষণ করুন", "Save")}</button>
+        </form>
+      `);
+    }
+
+    async function saveQuickActivity(e) {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      const startTime = f.get("startTime");
+      const endTime = f.get("endTime");
+      await dbPut("activities", {
+        name: f.get("name").trim(),
+        category: f.get("category"),
+        date: f.get("date"),
+        startTime,
+        endTime,
+        duration: calcMinutesBetween(startTime, endTime),
+        status: f.get("status"),
+        priority: "Medium"
+      });
+      closeModal();
+      showToast(t("কার্যক্রম সংরক্ষিত হয়েছে", "Activity saved"));
+      renderCurrentView();
+    }
+
+    /* -------------------- MY DAY VIEW -------------------- */
+    function renderMyDay() {
+      const d = State.selectedDate || todayISO();
+      const stats = computeDayAnalytics(d);
+      const diary = (State.cache.diary_entries || []).find(x => x.date === d);
+      const dayNotes = (State.cache.notes || []).filter(x => x.date === d);
+      const dayPrayers = (State.cache.prayers || []).filter(x => x.date === d);
+
+      return `
+        ${renderBismillahBanner(d, true)}
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">☀️ ${t("নির্বাচিত দিনের পূর্ণ চিত্র", "Selected Day Overview")}</h2>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <input type="date" aria-label="Date" value="${d}" onchange="State.selectedDate=this.value;renderCurrentView();" />
+              <button class="btn btn-sm" onclick="State.selectedDate=todayISO();renderCurrentView();">${t("আজ", "Today")}</button>
+              <button class="btn btn-sm btn-teal" onclick="copyPreviousDayActivities('${d}')">${t("গত দিনের কাজ কপি", "Copy Prev Day")}</button>
+            </div>
+          </div>
+          <div class="grid-4" style="margin-bottom:0;">
+            <div class="stat-box accent-navy"><div class="stat-label">${t("মোট কার্যক্রম", "Activities")}</div><div class="stat-value">${fmtNum(stats.activities.length)}</div></div>
+            <div class="stat-box"><div class="stat-label">${t("মোট সময়", "Total Time")}</div><div class="stat-value">${formatDuration(stats.effectiveLogged)}</div></div>
+            <div class="stat-box accent-blue"><div class="stat-label">${t("নামাজ", "Prayer")}</div><div class="stat-value">${fmtNum(dayPrayers.filter(p => p.performed).length)} / 5</div></div>
+            <div class="stat-box accent-gold"><div class="stat-label">${t("ডায়েরি ও নোট", "Diary & Notes")}</div><div class="stat-value">${diary ? t("আছে", "Yes") : t("নেই", "No")} / ${fmtNum(dayNotes.length)}</div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">📋 ${t("এই দিনের কার্যক্রম তালিকা", "Activities List")}</h2>
+          ${renderActivitiesTable(stats.activities)}
+        </div>
+      `;
+    }
+
+    async function copyPreviousDayActivities(targetDate) {
+      const d = new Date(targetDate + "T12:00:00");
+      d.setDate(d.getDate() - 1);
+      const prevISO = toISO(d);
+      const prevActs = (State.cache.activities || []).filter(a => a.date === prevISO);
+      if (!prevActs.length) {
+        showToast(`${prevISO}: ${t("কোনো কার্যক্রম পাওয়া যায়নি", "No activities found")}`);
+        return;
+      }
+      for (const a of prevActs) {
+        await dbPut("activities", {
+          ...a,
+          id: uid("act"),
+          date: targetDate,
+          status: "Pending",
+          createdAt: undefined,
+          updatedAt: undefined
+        });
+      }
+      showToast(`${fmtNum(prevActs.length)} ${t("টি কার্যক্রম কপি করা হয়েছে", "activities copied")}`);
+      renderCurrentView();
+    }
+
+    /* -------------------- 24-HOUR ACTIVITY TRACKER + STOPWATCH -------------------- */
+    function renderActivityTracker() {
+      const d = State.selectedDate || todayISO();
+      const acts = (State.cache.activities || []).filter(a => a.date === d);
+      const cats = getCategories();
+
+      return `
+        <h1 class="page-main-heading">${t("২৪-ঘণ্টা কার্যক্রম ও টাইম ট্র্যাকার", "24-Hour Activity & Time Tracker")}</h1>
+        <div class="grid-2">
+          <div class="card">
+            <h2 class="card-title">⏱️ Stopwatch & Timer</h2>
+            <div style="font-size:2rem;font-weight:800;color:var(--teal);margin:8px 0;" id="swDisplay">${formatHMS(getStopwatchTotalMs())}</div>
+            <div class="form-grid">
+              <div class="field"><label for="swName">${t("কাজের নাম", "Activity Name")}</label><input id="swName" placeholder="${t("যেমন: রিভিশন", "e.g., Revision")}" /></div>
+              <div class="field"><label for="swCat">${t("ক্যাটাগরি", "Category")}</label>
+                <select id="swCat">${cats.map(c => `<option value="${c.name}">${isEn() ? c.name : c.bn}</option>`).join("")}</select>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-teal btn-sm" onclick="swStart()">▶ Start</button>
+              <button class="btn btn-sm" onclick="swPause()">⏸ Pause/Resume</button>
+              <button class="btn btn-primary btn-sm" onclick="swStopAndSave()">⏹ Stop & Save</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">➕ ${t("নতুন কার্যক্রম যোগ করুন", "Add New Activity")}</h2>
+            <form onsubmit="handleActivitySubmit(event)">
+              <div class="form-grid">
+                <div class="field"><label>${t("কাজের নাম *", "Activity Name *")}</label><input name="name" required placeholder="${t("কার্যক্রমের নাম", "Activity name")}" /></div>
+                <div class="field"><label>${t("তারিখ", "Date")}</label><input type="date" name="date" value="${d}" required /></div>
+              </div>
+              <div class="form-grid">
+                <div class="field"><label>${t("ক্যাটাগরি", "Category")}</label>
+                  <select name="category">${cats.map(c => `<option value="${c.name}">${isEn() ? c.name : c.bn + " (" + c.name + ")"}</option>`).join("")}</select>
+                </div>
+                <div class="field"><label>${t("সাব-ক্যাটাগরি", "Subcategory")}</label><input name="subcategory" placeholder="${t("সাব-ক্যাটাগরি", "Subcategory")}" /></div>
+              </div>
+              <div class="form-grid">
+                <div class="field"><label>${t("শুরু", "Start Time")}</label><input type="time" name="startTime" id="actStart" value="09:00" onchange="autoCalcActDur()" /></div>
+                <div class="field"><label>${t("শেষ", "End Time")}</label><input type="time" name="endTime" id="actEnd" value="10:00" onchange="autoCalcActDur()" /></div>
+                <div class="field"><label>${t("সময় (মিনিট)", "Duration (mins)")}</label><input type="number" name="duration" id="actDur" value="60" min="0" /></div>
+              </div>
+              <div class="form-grid">
+                <div class="field"><label>${t("স্ট্যাটাস", "Status")}</label>
+                  <select name="status"><option value="Completed">Completed</option><option value="Pending">Pending</option><option value="In Progress">In Progress</option></select>
+                </div>
+                <div class="field"><label>${t("অগ্রাধিকার", "Priority")}</label>
+                  <select name="priority"><option value="Medium">Medium</option><option value="High">High</option><option value="Low">Low</option></select>
+                </div>
+                <div class="field"><label>${t("স্থান", "Location")}</label><input name="location" placeholder="${t("বাসা / কলেজ / মাঠ", "Home / Office / Field")}" /></div>
+              </div>
+              <div class="field"><label>${t("ট্যাগ", "Tags")}</label><input name="tags" placeholder="${t("ট্যাগ (কমা দিয়ে)", "Comma separated tags")}" /></div>
+              <div class="field"><label>${t("নোট", "Notes")}</label><textarea name="notes" placeholder="${t("বিস্তারিত নোট...", "Details...")}"></textarea></div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">${t("সংরক্ষণ করুন", "Save Activity")}</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">📋 ${t("কার্যক্রমের তালিকা", "Activity Log")} (${d})</h2>
+            <input type="date" aria-label="Activity Date" value="${d}" onchange="State.selectedDate=this.value;renderCurrentView();" />
+          </div>
+          ${renderActivitiesTable(acts)}
+        </div>
+      `;
+    }
+
+    function autoCalcActDur() {
+      const s = document.getElementById("actStart")?.value;
+      const e = document.getElementById("actEnd")?.value;
+      const durEl = document.getElementById("actDur");
+      if (s && e && durEl) durEl.value = calcMinutesBetween(s, e);
+    }
+
+    async function handleActivitySubmit(e, existingId = null) {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      const name = String(f.get("name") || "").trim();
+      if (!name) {
+        showToast(t("অনুগ্রহ করে কার্যক্রমের নাম লিখুন", "Please enter activity name"));
+        return;
+      }
+      const dateStr = f.get("date");
+      const startTime = f.get("startTime") || "";
+      const endTime = f.get("endTime") || "";
+      const duration = startTime && endTime ? calcMinutesBetween(startTime, endTime) : Number(f.get("duration") || 0);
+
+      const overlaps = detectOverlaps(dateStr, startTime, endTime, existingId);
+      if (overlaps.length > 0) {
+        const names = overlaps.map(o => `${o.name} (${o.startTime}-${o.endTime})`).join(", ");
+        const ok = confirm(t(
+          `সতর্কতা: একই সময়ে অন্য কার্যক্রম রয়েছে (${names})। তবুও সংরক্ষণ করবেন?`,
+          `Overlap detected with (${names}). Save anyway?`
+        ));
+        if (!ok) return;
+      }
+
+      await dbPut("activities", {
+        id: existingId || uid("act"),
+        name,
+        date: dateStr,
+        category: f.get("category"),
+        subcategory: f.get("subcategory") || "",
+        startTime,
+        endTime,
+        duration,
+        status: f.get("status") || "Completed",
+        priority: f.get("priority") || "Medium",
+        location: f.get("location") || "",
+        tags: String(f.get("tags") || "").split(",").map(t => t.trim()).filter(Boolean),
+        notes: f.get("notes") || ""
+      });
+      closeModal();
+      showToast(existingId ? t("কার্যক্রম আপডেট হয়েছে", "Activity updated") : t("নতুন কার্যক্রম সংরক্ষিত হয়েছে", "Activity saved"));
+      renderCurrentView();
+    }
+
+    function renderActivitiesTable(list) {
+      if (!list || !list.length) {
+        return `<p style="color:var(--muted);font-size:var(--fs-sm);">${t("কোনো কার্যক্রম পাওয়া যায়নি।", "No activities recorded.")}</p>`;
+      }
+      const sorted = [...list].sort((a, b) => (a.startTime || "").localeCompare(b.startTime || ""));
+      return `
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>${t("সময়", "Time")}</th>
+                <th>${t("কাজের নাম", "Activity")}</th>
+                <th>${t("ক্যাটাগরি", "Category")}</th>
+                <th>${t("স্থায়িত্ব", "Duration")}</th>
+                <th>${t("স্ট্যাটাস", "Status")}</th>
+                <th class="no-print">${t("অ্যাকশন", "Actions")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${sorted.map(a => `
+                <tr>
+                  <td>${a.startTime || "--"} – ${a.endTime || "--"}</td>
+                  <td><strong>${escapeHtml(a.name)}</strong>${a.notes ? `<div style="font-size:var(--fs-sm);color:var(--muted);">${escapeHtml(a.notes)}</div>` : ""}</td>
+                  <td><span class="badge">${escapeHtml(a.category)}</span></td>
+                  <td>${formatDuration(a.duration)}</td>
+                  <td><span class="badge ${a.status === "Completed" ? "" : "warn"}">${escapeHtml(a.status || "Pending")}</span></td>
+                  <td class="no-print" style="white-space:nowrap;">
+                    <button class="btn btn-sm" onclick="editActivityModal('${a.id}')">Edit</button>
+                    <button class="btn btn-sm" onclick="duplicateActivity('${a.id}')">Copy</button>
+                    <button class="btn btn-sm btn-danger" onclick="deleteRecord('activities','${a.id}')">Del</button>
+                  </td>
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function editActivityModal(id) {
+      const a = (State.cache.activities || []).find(x => x.id === id);
+      if (!a) return;
+      const cats = getCategories();
+      openModal(t("কার্যক্রম সম্পাদনা করুন", "Edit Activity"), `
+        <form onsubmit="handleActivitySubmit(event, '${a.id}')">
+          <div class="form-grid">
+            <div class="field"><label>${t("নাম", "Name")}</label><input name="name" value="${escapeAttr(a.name)}" required /></div>
+            <div class="field"><label>${t("তারিখ", "Date")}</label><input type="date" name="date" value="${a.date}" required /></div>
+          </div>
+          <div class="form-grid">
+            <div class="field"><label>${t("ক্যাটাগরি", "Category")}</label>
+              <select name="category">${cats.map(c => `<option value="${c.name}" ${c.name === a.category ? "selected" : ""}>${isEn() ? c.name : c.bn}</option>`).join("")}</select>
+            </div>
+            <div class="field"><label>${t("সাব-ক্যাটাগরি", "Subcategory")}</label><input name="subcategory" value="${escapeAttr(a.subcategory || "")}" /></div>
+          </div>
+          <div class="form-grid">
+            <div class="field"><label>${t("শুরু", "Start")}</label><input type="time" name="startTime" value="${a.startTime || ""}" /></div>
+            <div class="field"><label>${t("শেষ", "End")}</label><input type="time" name="endTime" value="${a.endTime || ""}" /></div>
+            <div class="field"><label>${t("মিনিট", "Minutes")}</label><input type="number" name="duration" value="${a.duration || 0}" /></div>
+          </div>
+          <div class="form-grid">
+            <div class="field"><label>${t("স্ট্যাটাস", "Status")}</label>
+              <select name="status">
+                <option value="Completed" ${a.status === "Completed" ? "selected" : ""}>Completed</option>
+                <option value="Pending" ${a.status === "Pending" ? "selected" : ""}>Pending</option>
+                <option value="In Progress" ${a.status === "In Progress" ? "selected" : ""}>In Progress</option>
+              </select>
+            </div>
+            <div class="field"><label>${t("অগ্রাধিকার", "Priority")}</label><input name="priority" value="${escapeAttr(a.priority || "Medium")}" /></div>
+            <div class="field"><label>${t("স্থান", "Location")}</label><input name="location" value="${escapeAttr(a.location || "")}" /></div>
+          </div>
+          <div class="field"><label>${t("ট্যাগ", "Tags")}</label><input name="tags" value="${escapeAttr((a.tags || []).join(", "))}" /></div>
+          <div class="field"><label>${t("নোট", "Notes")}</label><textarea name="notes">${escapeHtml(a.notes || "")}</textarea></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">${t("আপডেট করুন", "Update")}</button>
+        </form>
+      `);
+    }
+
+    async function duplicateActivity(id) {
+      const a = (State.cache.activities || []).find(x => x.id === id);
+      if (!a) return;
+      await dbPut("activities", { ...a, id: uid("act"), name: `${a.name} (${t("কপি", "Copy")})`, createdAt: undefined, updatedAt: undefined });
+      showToast(t("কার্যক্রম ডুপ্লিকেট করা হয়েছে", "Activity duplicated"));
+      renderCurrentView();
+    }
+
+    async function deleteRecord(store, id) {
+      if (!confirm(t("আপনি কি নিশ্চিতভাবে এই তথ্যটি মুছে ফেলতে চান?", "Are you sure you want to delete this item?"))) return;
+      await dbDelete(store, id);
+      showToast(t("তথ্য মুছে ফেলা হয়েছে", "Deleted"));
+      renderCurrentView();
+    }
+
+    function getStopwatchTotalMs() {
+      const sw = State.stopwatch;
+      if (sw.running && !sw.paused) return sw.elapsedMs + (Date.now() - sw.startMs);
+      return sw.elapsedMs;
+    }
+
+    function formatHMS(ms) {
+      const totalSec = Math.floor(Math.max(0, ms) / 1000);
+      const h = String(Math.floor(totalSec / 3600)).padStart(2, "0");
+      const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+      const s = String(totalSec % 60).padStart(2, "0");
+      return `${h}:${m}:${s}`;
+    }
+
+    function swStart() {
+      const sw = State.stopwatch;
+      if (sw.running && !sw.paused) return;
+      sw.running = true;
+      sw.paused = false;
+      sw.startMs = Date.now();
+      clearInterval(sw.timerInterval);
+      sw.timerInterval = setInterval(() => {
+        const el = document.getElementById("swDisplay");
+        if (el) el.textContent = formatHMS(getStopwatchTotalMs());
+      }, 500);
+      showToast("Stopwatch started");
+    }
+
+    function swPause() {
+      const sw = State.stopwatch;
+      if (!sw.running) return;
+      if (!sw.paused) {
+        sw.elapsedMs += Date.now() - sw.startMs;
+        sw.paused = true;
+        showToast("Stopwatch paused");
+      } else {
+        sw.startMs = Date.now();
+        sw.paused = false;
+        showToast("Stopwatch resumed");
+      }
+    }
+
+    async function swStopAndSave() {
+      const sw = State.stopwatch;
+      const totalMs = getStopwatchTotalMs();
+      clearInterval(sw.timerInterval);
+      sw.running = false;
+      sw.paused = false;
+      sw.elapsedMs = 0;
+
+      const mins = Math.max(1, Math.round(totalMs / 60000));
+      const name = (document.getElementById("swName")?.value || "").trim() || "Stopwatch Activity";
+      const cat = document.getElementById("swCat")?.value || "Other";
+      await dbPut("activities", {
+        name,
+        category: cat,
+        date: State.selectedDate || todayISO(),
+        duration: mins,
+        status: "Completed",
+        notes: "Saved from Stopwatch"
+      });
+      showToast(`${name} (${formatDuration(mins)}) saved`);
+      renderCurrentView();
+    }
+
+    /* -------------------- PRAYER, STUDY, PRIVATE, SLEEP, HEALTH, SPORTS, PROJECTS, TASKS, GOALS -------------------- */
+    function renderPrayerModule() {
+      const d = State.selectedDate || todayISO();
+      const prayers = ["ফজর", "যোহর", "আসর", "মাগরিব", "এশা"];
+      const dayRecords = (State.cache.prayers || []).filter(p => p.date === d);
+      const monthPrayers = (State.cache.prayers || []).filter(p => p.date.startsWith(d.slice(0, 7)) && p.performed);
+
+      return `
+        <h1 class="page-main-heading">${t("নামাজ ও ইসলামি জীবন", "Prayer & Islamic Life")}</h1>
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">🕌 ${t("পাঁচ ওয়াক্ত নামাজের হিসাব", "Daily 5 Prayers")} (${d})</h2>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <input type="date" aria-label="Prayer Date" value="${d}" onchange="State.selectedDate=this.value;renderCurrentView();" />
+              <span class="badge">${t("এই মাসে আদায়কৃত", "This Month")}: ${fmtNum(monthPrayers.length)}</span>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>${t("ওয়াক্ত", "Waqt")}</th>
+                  <th>${t("আদায় হয়েছে?", "Done?")}</th>
+                  <th>${t("সময়", "Time")}</th>
+                  <th>${t("জামাতে / একা", "Jama'ah / Solo")}</th>
+                  <th>${t("নোট", "Note")}</th>
+                  <th>${t("সংরক্ষণ", "Save")}</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${prayers.map((w, idx) => {
+                  const rec = dayRecords.find(r => r.waqt === w) || {};
+                  return `
+                    <tr>
+                      <td><strong>${w}</strong></td>
+                      <td><input type="checkbox" aria-label="${w}" id="pr_perf_${idx}" ${rec.performed ? "checked" : ""} /></td>
+                      <td><input type="time" id="pr_time_${idx}" value="${rec.time || ""}" /></td>
+                      <td>
+                        <select id="pr_cong_${idx}">
+                          <option value="জামাতে" ${rec.congregation === "জামাতে" ? "selected" : ""}>Jama'ah / জামাতে</option>
+                          <option value="একা" ${rec.congregation === "একা" ? "selected" : ""}>Solo / একা</option>
+                        </select>
+                      </td>
+                      <td><input type="text" id="pr_note_${idx}" value="${escapeAttr(rec.note || "")}" placeholder="${t("নোট", "Note")}" /></td>
+                      <td><button class="btn btn-sm btn-teal" onclick="savePrayerRow('${d}','${w}',${idx},'${rec.id || ""}')">${t("সেভ", "Save")}</button></td>
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">📖 ${t("কুরআন তিলাওয়াত ও অন্যান্য ইসলামি কার্যক্রম", "Quran & Islamic Activities")}</h2>
+          <form onsubmit="saveIslamicActivity(event)">
+            <div class="form-grid">
+              <div class="field"><label>${t("তারিখ", "Date")}</label><input type="date" name="date" value="${d}" required /></div>
+              <div class="field"><label>${t("ধরন", "Type")}</label>
+                <select name="subtype">
+                  <option value="কুরআন তিলাওয়াত">Quran Recitation / কুরআন তিলাওয়াত</option>
+                  <option value="সকাল-সন্ধ্যার যিকির">Adhkar / সকাল-সন্ধ্যার যিকির</option>
+                  <option value="দৈনিক দোয়া / দরুদ">Dua & Durood / দৈনিক দোয়া</option>
+                  <option value="ইসলামি বই / আলোচনা">Islamic Study / ইসলামি বই</option>
+                </select>
+              </div>
+              <div class="field"><label>${t("সূরা / পারা / বিষয়", "Surah / Topic")}</label><input name="detail" placeholder="${t("যেমন: সূরা বাকারা, পৃষ্ঠা ৫", "e.g., Surah Al-Baqarah")}" /></div>
+              <div class="field"><label>${t("সময় (মিনিট)", "Duration (mins)")}</label><input type="number" name="duration" value="30" min="1" /></div>
+            </div>
+            <button class="btn btn-primary" type="submit">${t("ইসলামি কার্যক্রম যোগ করুন", "Add Islamic Activity")}</button>
+          </form>
+        </div>
+      `;
+    }
+
+    async function savePrayerRow(dateStr, waqt, idx, existingId) {
+      await dbPut("prayers", {
+        id: existingId || uid("pr"),
+        date: dateStr,
+        waqt,
+        performed: document.getElementById(`pr_perf_${idx}`).checked,
+        time: document.getElementById(`pr_time_${idx}`).value,
+        congregation: document.getElementById(`pr_cong_${idx}`).value,
+        note: document.getElementById(`pr_note_${idx}`).value
+      });
+      showToast(`${waqt} ${t("সংরক্ষিত হয়েছে", "saved")}`);
+      renderCurrentView();
+    }
+
+    async function saveIslamicActivity(e) {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      const mins = Number(f.get("duration") || 15);
+      const sub = f.get("subtype");
+      const detail = f.get("detail") || "";
+      await dbPut("activities", {
+        name: `${sub}${detail ? " — " + detail : ""}`,
+        category: "Prayer",
+        subcategory: sub,
+        date: f.get("date"),
+        duration: mins,
+        status: "Completed",
+        notes: detail
+      });
+      showToast(t("ইসলামি কার্যক্রম সংরক্ষিত হয়েছে", "Islamic activity saved"));
+      renderCurrentView();
+    }
+
+    function renderStudyModule() {
+      const d = State.selectedDate || todayISO();
+      const subjects = State.cache.subjects || [];
+      const sessions = State.cache.study_sessions || [];
+      const todayMins = sessions.filter(s => s.date === d).reduce((a, b) => a + (b.duration || 0), 0);
+      const monthMins = sessions.filter(s => s.date.startsWith(d.slice(0, 7))).reduce((a, b) => a + (b.duration || 0), 0);
+
+      return `
+        <h1 class="page-main-heading">${t("পড়াশোনা ব্যবস্থাপনা", "Study Management")}</h1>
+        <div class="grid-3">
+          <div class="stat-box"><div class="stat-label">${t("আজকের পড়াশোনা", "Today's Study")}</div><div class="stat-value">${formatDuration(todayMins)}</div></div>
+          <div class="stat-box accent-navy"><div class="stat-label">${t("এই মাসের পড়াশোনা", "This Month")}</div><div class="stat-value">${formatDuration(monthMins)}</div></div>
+          <div class="stat-box accent-gold"><div class="stat-label">${t("মোট স্টাডি সেশন", "Total Sessions")}</div><div class="stat-value">${fmtNum(sessions.length)}</div></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h2 class="card-title">📚 ${t("নতুন Study Session যোগ করুন", "Add Study Session")}</h2>
+            <form onsubmit="saveStudySession(event)">
+              <div class="form-grid">
+                <div class="field"><label>${t("বিষয় *", "Subject *")}</label>
+                  <input name="subject" list="subjectOptions" required placeholder="${t("বিষয়ের নাম", "Subject name")}" />
+                  <datalist id="subjectOptions">${subjects.map(s => `<option value="${escapeAttr(s.name)}"></option>`).join("")}</datalist>
+                </div>
+                <div class="field"><label>${t("তারিখ", "Date")}</label><input type="date" name="date" value="${d}" required /></div>
+              </div>
+              <div class="form-grid">
+                <div class="field"><label>${t("অধ্যায়", "Chapter")}</label><input name="chapter" placeholder="${t("অধ্যায়", "Chapter")}" /></div>
+                <div class="field"><label>${t("টপিক", "Topic")}</label><input name="topic" placeholder="${t("টপিক", "Topic")}" /></div>
+              </div>
+              <div class="form-grid">
+                <div class="field"><label>${t("শুরু", "Start")}</label><input type="time" name="startTime" value="19:00" /></div>
+                <div class="field"><label>${t("শেষ", "End")}</label><input type="time" name="endTime" value="20:30" /></div>
+                <div class="field"><label>${t("সময় (মিনিট)", "Duration (mins)")}</label><input type="number" name="duration" value="90" min="1" /></div>
+              </div>
+              <div class="field"><label>${t("নোট / হোমওয়ার্ক", "Notes / Homework")}</label><input name="notes" placeholder="${t("নোট বা হোমওয়ার্ক", "Notes or homework")}" /></div>
+              <button class="btn btn-primary" type="submit" style="width:100%;">${t("সেশন সংরক্ষণ করুন", "Save Session")}</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">📖 ${t("বিষয় ব্যবস্থাপনা", "Subjects")}</h2>
+            <form onsubmit="saveSubject(event)">
+              <div class="form-grid">
+                <div class="field"><label>${t("বিষয় নাম *", "Subject Name *")}</label><input name="name" required placeholder="${t("যেমন: পদার্থবিজ্ঞান", "e.g., Physics")}" /></div>
+                <div class="field"><label>${t("বিষয় কোড", "Code")}</label><input name="code" placeholder="PHY-101" /></div>
+                <div class="field"><label>${t("মোট অধ্যায়", "Total Chapters")}</label><input type="number" name="totalChapters" value="10" min="1" /></div>
+                <div class="field"><label>${t("সম্পন্ন অধ্যায়", "Done Chapters")}</label><input type="number" name="completedChapters" value="2" min="0" /></div>
+              </div>
+              <button class="btn btn-teal btn-sm" type="submit">+ ${t("বিষয় যোগ করুন", "Add Subject")}</button>
+            </form>
+            <ul style="margin-top:12px;padding-left:18px;font-size:var(--fs-sm);">
+              ${subjects.map(sub => {
+                const mins = sessions.filter(s => s.subject === sub.name).reduce((a, b) => a + (b.duration || 0), 0);
+                return `<li><strong>${escapeHtml(sub.name)}</strong> (${escapeHtml(sub.code || "")}) — ${formatDuration(mins)} (${fmtNum(sub.completedChapters || 0)}/${fmtNum(sub.totalChapters || 0)})</li>`;
+              }).join("") || `<li style='color:var(--muted);'>${t("এখনো কোনো বিষয় যোগ করা হয়নি।", "No subjects added yet.")}</li>`}
+            </ul>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">🕒 ${t("সাম্প্রতিক Study Sessions", "Recent Study Sessions")}</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>${t("তারিখ", "Date")}</th><th>${t("বিষয়", "Subject")}</th><th>${t("অধ্যায় / টপিক", "Chapter / Topic")}</th><th>${t("সময়", "Duration")}</th><th>${t("অ্যাকশন", "Action")}</th></tr></thead>
+              <tbody>
+                ${[...sessions].reverse().slice(0, 25).map(s => `
+                  <tr>
+                    <td>${s.date}</td>
+                    <td><strong>${escapeHtml(s.subject)}</strong></td>
+                    <td>${escapeHtml(s.chapter || "")} ${s.topic ? "— " + escapeHtml(s.topic) : ""}</td>
+                    <td>${formatDuration(s.duration)}</td>
+                    <td><button class="btn btn-sm btn-danger" onclick="deleteRecord('study_sessions','${s.id}')">Del</button></td>
+                  </tr>
+                `).join("") || `<tr><td colspan='5'>${t("কোনো সেশন নেই", "No sessions")}</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    async function saveSubject(e) {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      await dbPut("subjects", {
+        name: f.get("name").trim(),
+        code: f.get("code").trim(),
+        totalChapters: Number(f.get("totalChapters") || 0),
+        completedChapters: Number(f.get("completedChapters") || 0)
+      });
+      showToast(t("বিষয় সংরক্ষিত হয়েছে", "Subject saved"));
+      renderCurrentView();
+    }
+
+    async function saveStudySession(e) {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      const startTime = f.get("startTime");
+      const endTime = f.get("endTime");
+      const duration = startTime && endTime ? calcMinutesBetween(startTime, endTime) : Number(f.get("duration") || 0);
+      const subject = f.get("subject").trim();
+      const date = f.get("date");
+
+      await dbPut("study_sessions", {
+        subject,
+        chapter: f.get("chapter") || "",
+        topic: f.get("topic") || "",
+        date,
+        startTime,
+        endTime,
+        duration,
+        notes: f.get("notes") || ""
+      });
+
+      await dbPut("activities", {
+        name: `Study: ${subject}${f.get("chapter") ? " (" + f.get("chapter") + ")" : ""}`,
+        category: "Study",
+        date,
+        startTime,
+        endTime,
+        duration,
+        status: "Completed",
+        notes: f.get("notes") || ""
+      });
+
+      showToast(t("স্টাডি সেশন সংরক্ষিত হয়েছে", "Study session saved"));
+      renderCurrentView();
+    }
+
+    function renderPrivateClasses() {
+      const classes = State.cache.private_classes || [];
+      return `
+        <h1 class="page-main-heading">${t("প্রাইভেট, কোচিং ও ক্লাস", "Private & Classes")}</h1>
+        <div class="card">
+          <h2 class="card-title">🏫 ${t("নতুন ক্লাস রেকর্ড", "New Class Record")}</h2>
+          <form onsubmit="savePrivateClass(event)">
+            <div class="form-grid">
+              <div class="field"><label>${t("প্রতিষ্ঠান / শিক্ষক *", "Teacher / Institute *")}</label><input name="teacherOrInstitute" required /></div>
+              <div class="field"><label>${t("বিষয় *", "Subject *")}</label><input name="subject" required /></div>
+              <div class="field"><label>${t("তারিখ", "Date")}</label><input type="date" name="date" value="${todayISO()}" required /></div>
+            </div>
+            <div class="form-grid">
+              <div class="field"><label>${t("শুরু", "Start")}</label><input type="time" name="startTime" value="10:00" /></div>
+              <div class="field"><label>${t("শেষ", "End")}</label><input type="time" name="endTime" value="11:30" /></div>
+              <div class="field"><label>${t("উপস্থিতি", "Attendance")}</label><select name="attendance"><option value="Present">Present</option><option value="Absent">Absent</option></select></div>
+            </div>
+            <div class="field"><label>${t("নোট", "Notes")}</label><input name="notes" /></div>
+            <button class="btn btn-primary" type="submit">${t("ক্লাস সংরক্ষণ করুন", "Save Class")}</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">📋 ${t("ক্লাসের রেকর্ড", "Class Records")}</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>${t("তারিখ", "Date")}</th><th>${t("শিক্ষক/প্রতিষ্ঠান", "Teacher/Institute")}</th><th>${t("বিষয়", "Subject")}</th><th>${t("সময়", "Duration")}</th><th>${t("উপস্থিতি", "Attendance")}</th><th>${t("অ্যাকশন", "Action")}</th></tr></thead>
+              <tbody>
+                ${[...classes].reverse().map(c => `
+                  <tr>
+                    <td>${c.date}</td>
+                    <td><strong>${escapeHtml(c.teacherOrInstitute)}</strong></td>
+                    <td>${escapeHtml(c.subject)}</td>
+                    <td>${formatDuration(c.duration)}</td>
+                    <td><span class="badge">${escapeHtml(c.attendance || "Present")}</span></td>
+                    <td><button class="btn btn-sm btn-danger" onclick="deleteRecord('private_classes','${c.id}')">Del</button></td>
+                  </tr>
+                `).join("") || `<tr><td colspan='6'>${t("কোনো ক্লাস রেকর্ড নেই", "No class records")}</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    async function savePrivateClass(e) {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      const startTime = f.get("startTime");
+      const endTime = f.get("endTime");
+      const duration = calcMinutesBetween(startTime, endTime);
+      const date = f.get("date");
+      const subject = f.get("subject").trim();
+
+      await dbPut("private_classes", {
+        teacherOrInstitute: f.get("teacherOrInstitute").trim(),
+        subject,
+        date,
+        startTime,
+        endTime,
+        duration,
+        attendance: f.get("attendance"),
+        notes: f.get("notes") || ""
+      });
+
+      await dbPut("activities", {
+        name: `Class: ${subject}`,
+        category: "Private",
+        date,
+        startTime,
+        endTime,
+        duration,
+        status: "Completed",
+        notes: f.get("notes") || ""
+      });
+
+      showToast(t("ক্লাসের হিসাব সংরক্ষিত হয়েছে", "Class saved"));
+      renderCurrentView();
+    }
+
+    function renderSleepModule() {
+      const d = State.selectedDate || todayISO();
+      const records = State.cache.sleep_records || [];
+      const daySleep = records.filter(r => r.date === d);
+      const totalDayMins = daySleep.reduce((a, b) => a + (b.duration || 0), 0);
+
+      return `
+        <h1 class="page-main-heading">${t("ঘুমের হিসাব", "Sleep Management")}</h1>
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">🛏️ ${t("ঘুমের হিসাব", "Sleep Log")} (${d})</h2>
+            <span class="badge">${t("মোট ঘুম", "Total Sleep")}: ${formatDuration(totalDayMins)}</span>
+          </div>
+          <form onsubmit="saveSleepRecord(event)">
+            <div class="form-grid">
+              <div class="field"><label>${t("তারিখ", "Date")}</label><input type="date" name="date" value="${d}" required /></div>
+              <div class="field"><label>${t("ঘুমানোর সময়", "Sleep Time")}</label><input type="time" name="sleepTime" value="23:30" required /></div>
+              <div class="field"><label>${t("ওঠার সময়", "Wake Time")}</label><input type="time" name="wakeTime" value="06:30" required /></div>
+              <div class="field"><label>${t("ঘুমের মান", "Quality")}</label>
+                <select name="quality"><option value="Good">Good / ভালো</option><option value="Fair">Fair / মোটামুটি</option><option value="Poor">Poor / অপর্যাপ্ত</option></select>
+              </div>
+            </div>
+            <div class="field"><label>${t("নোট", "Notes")}</label><input name="notes" /></div>
+            <button class="btn btn-primary" type="submit">${t("ঘুমের হিসাব সংরক্ষণ করুন", "Save Sleep Record")}</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">🌙 ${t("ঘুমের সেশন তালিকা", "Sleep History")}</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>${t("তারিখ", "Date")}</th><th>${t("ঘুমানো – ওঠা", "Sleep – Wake")}</th><th>${t("মোট ঘুম", "Duration")}</th><th>${t("মান", "Quality")}</th><th>${t("অ্যাকশন", "Action")}</th></tr></thead>
+              <tbody>
+                ${[...records].reverse().map(r => `
+                  <tr>
+                    <td>${r.date}</td>
+                    <td>${r.sleepTime} – ${r.wakeTime}</td>
+                    <td><strong>${formatDuration(r.duration)}</strong></td>
+                    <td>${escapeHtml(r.quality || "")}</td>
+                    <td><button class="btn btn-sm btn-danger" onclick="deleteRecord('sleep_records','${r.id}')">Del</button></td>
+                  </tr>
+                `).join("") || `<tr><td colspan='5'>${t("কোনো ঘুমের রেকর্ড নেই", "No sleep records")}</td></tr>`}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    async function saveSleepRecord(e) {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      const sleepTime = f.get("sleepTime");
+      const wakeTime = f.get("wakeTime");
+      const duration = calcMinutesBetween(sleepTime, wakeTime);
+      const date = f.get("date");
+
+      await dbPut("sleep_records", {
+        date,
+        sleepTime,
+        wakeTime,
+        duration,
+        quality: f.get("quality"),
+        notes: f.get("notes") || ""
+      });
+
+      await dbPut("activities", {
+        name: `Sleep (${sleepTime} – ${wakeTime})`,
+        category: "Sleep",
+        date,
+        startTime: sleepTime,
+        endTime: wakeTime,
+        duration,
+        status: "Completed",
+        notes: f.get("notes") || ""
+      });
+
+      showToast(`${t("ঘুমের হিসাব সংরক্ষিত হয়েছে", "Sleep saved")} (${formatDuration(duration)})`);
+      renderCurrentView();
+    }
+
+    function renderSimpleCategoryModule(categoryName, titleText, presets) {
+      const d = State.selectedDate || todayISO();
+      const list = (State.cache.activities || []).filter(a => a.category === categoryName);
+      return `
+        <h1 class="page-main-heading">${titleText}</h1>
+        <div class="card">
+          <h2 class="card-title">${titleText} — ${t("দ্রুত এন্ট্রি", "Quick Entry")}</h2>
+          <form onsubmit="savePresetActivity(event, '${categoryName}')">
+            <div class="form-grid">
+              <div class="field"><label>${t("কার্যক্রম", "Activity")}</label>
+                <select name="name">${presets.map(p => `<option value="${p}">${p}</option>`).join("")}</select>
+              </div>
+              <div class="field"><label>${t("তারিখ", "Date")}</label><input type="date" name="date" value="${d}" required /></div>
+              <div class="field"><label>${t("সময় (মিনিট)", "Minutes")}</label><input type="number" name="duration" value="30" min="1" required /></div>
+            </div>
+            <div class="field"><label>${t("বিবরণ", "Notes")}</label><input name="notes" /></div>
+            <button class="btn btn-primary" type="submit">${t("সংরক্ষণ করুন", "Save")}</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">📋 ${t("সংরক্ষিত রেকর্ড", "Saved Records")}</h2>
+          ${renderActivitiesTable(list)}
+        </div>
+      `;
+    }
+
+    async function savePresetActivity(e, category) {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      await dbPut("activities", {
+        name: f.get("name"),
+        category,
+        date: f.get("date"),
+        duration: Number(f.get("duration") || 15),
+        status: "Completed",
+        notes: f.get("notes") || ""
+      });
+      showToast(t("তথ্য সংরক্ষিত হয়েছে", "Saved"));
+      renderCurrentView();
+    }
+
+    function renderProjectsModule() {
+      const projects = State.cache.projects || [];
+      return `
+        <h1 class="page-main-heading">${t("কাজ ও প্রজেক্ট", "Work & Projects")}</h1>
+        <div class="card">
+          <h2 class="card-title">💼 ${t("নতুন প্রজেক্ট", "New Project")}</h2>
+          <form onsubmit="saveProject(event)">
+            <div class="form-grid">
+              <div class="field"><label>${t("প্রজেক্টের নাম *", "Project Name *")}</label><input name="name" required /></div>
+              <div class="field"><label>${t("স্ট্যাটাস", "Status")}</label><select name="status"><option value="In Progress">In Progress</option><option value="Completed">Completed</option><option value="Pending">Pending</option></select></div>
+              <div class="field"><label>${t("অগ্রগতি (%)", "Progress (%)")}</label><input type="number" name="progress" value="25" min="0" max="100" /></div>
+              <div class="field"><label>${t("ডেডলাইন", "Deadline")}</label><input type="date" name="deadline" /></div>
+            </div>
+            <div class="field"><label>${t("বিবরণ", "Description")}</label><textarea name="description"></textarea></div>
+            <button class="btn btn-primary" type="submit">${t("প্রজেক্ট সংরক্ষণ করুন", "Save Project")}</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">📁 ${t("প্রজেক্ট তালিকা", "Projects")}</h2>
+          ${projects.map(p => `
+            <div style="border-bottom:1px solid var(--border);padding:10px 0;display:flex;justify-content:space-between;align-items:center;gap:10px;">
+              <div style="flex:1;">
+                <strong>${escapeHtml(p.name)}</strong> <span class="badge">${escapeHtml(p.status)}</span>
+                <div style="font-size:var(--fs-sm);color:var(--muted);">${escapeHtml(p.description || "")} ${p.deadline ? "• " + p.deadline : ""}</div>
+                <div class="bar-track" style="max-width:260px;"><div class="bar-fill" style="width:${Number(p.progress || 0)}%;"></div></div>
+              </div>
+              <button class="btn btn-sm btn-danger" onclick="deleteRecord('projects','${p.id}')">Del</button>
+            </div>
+          `).join("") || `<p style='color:var(--muted);'>${t("কোনো প্রজেক্ট নেই।", "No projects.")}</p>`}
+        </div>
+      `;
+    }
+
+    async function saveProject(e) {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      await dbPut("projects", {
+        name: f.get("name").trim(),
+        status: f.get("status"),
+        progress: Number(f.get("progress") || 0),
+        deadline: f.get("deadline") || "",
+        description: f.get("description") || ""
+      });
+      showToast(t("প্রজেক্ট সংরক্ষিত হয়েছে", "Project saved"));
+      renderCurrentView();
+    }
+
+    function renderTasksModule() {
+      const tasks = State.cache.tasks || [];
+      return `
+        <h1 class="page-main-heading">${t("টাস্ক ও রিমাইন্ডার", "Tasks & Reminders")}</h1>
+        <div class="card">
+          <h2 class="card-title">✅ ${t("নতুন টাস্ক", "New Task")}</h2>
+          <form onsubmit="saveTask(event)">
+            <div class="form-grid">
+              <div class="field"><label>${t("টাস্ক শিরোনাম *", "Task Title *")}</label><input name="title" required /></div>
+              <div class="field"><label>${t("তারিখ", "Date")}</label><input type="date" name="date" value="${todayISO()}" /></div>
+              <div class="field"><label>${t("অগ্রাধিকার", "Priority")}</label><select name="priority"><option value="High">High</option><option value="Medium">Medium</option><option value="Low">Low</option></select></div>
+              <div class="field"><label>${t("স্ট্যাটাস", "Status")}</label><select name="status"><option value="Pending">Pending</option><option value="In Progress">In Progress</option><option value="Completed">Completed</option></select></div>
+            </div>
+            <button class="btn btn-primary" type="submit">${t("টাস্ক যোগ করুন", "Add Task")}</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">📌 ${t("টাস্ক তালিকা", "Task List")}</h2>
+          ${tasks.map(tItem => `
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);">
+              <div>
+                <input type="checkbox" ${tItem.status === "Completed" ? "checked" : ""} onchange="toggleTaskStatus('${tItem.id}', this.checked)" />
+                <strong style="${tItem.status === "Completed" ? "text-decoration:line-through;opacity:0.65;" : ""}">${escapeHtml(tItem.title)}</strong>
+                <span class="badge">${escapeHtml(tItem.priority || "Medium")}</span>
+                <div style="font-size:var(--fs-sm);color:var(--muted);">${tItem.date || "--"}</div>
+              </div>
+              <button class="btn btn-sm btn-danger" onclick="deleteRecord('tasks','${tItem.id}')">Del</button>
+            </div>
+          `).join("") || `<p style='color:var(--muted);'>${t("কোনো টাস্ক নেই।", "No tasks.")}</p>`}
+        </div>
+      `;
+    }
+
+    async function saveTask(e) {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      await dbPut("tasks", {
+        title: f.get("title").trim(),
+        date: f.get("date") || todayISO(),
+        priority: f.get("priority"),
+        status: f.get("status")
+      });
+      showToast(t("টাস্ক সংরক্ষিত হয়েছে", "Task saved"));
+      renderCurrentView();
+    }
+
+    async function toggleTaskStatus(id, done) {
+      const tItem = (State.cache.tasks || []).find(x => x.id === id);
+      if (!tItem) return;
+      await dbPut("tasks", { ...tItem, status: done ? "Completed" : "Pending" });
+      renderCurrentView();
+    }
+
+    function renderGoalsHabitsModule() {
+      const goals = State.cache.goals || [];
+      const habits = State.cache.habits || [];
+      const d = todayISO();
+
+      return `
+        <h1 class="page-main-heading">${t("লক্ষ্য ও অভ্যাস", "Goals & Habits")}</h1>
+        <div class="grid-2">
+          <div class="card">
+            <h2 class="card-title">🎯 ${t("নতুন লক্ষ্য", "New Goal")}</h2>
+            <form onsubmit="saveGoal(event)">
+              <div class="field"><label>${t("লক্ষ্যের নাম *", "Goal Name *")}</label><input name="name" required /></div>
+              <div class="form-grid">
+                <div class="field"><label>${t("ক্যাটাগরি", "Category")}</label><input name="category" value="Study" /></div>
+                <div class="field"><label>${t("অগ্রগতি (%)", "Progress (%)")}</label><input type="number" name="progress" value="20" min="0" max="100" /></div>
+              </div>
+              <button class="btn btn-primary" type="submit">${t("লক্ষ্য সংরক্ষণ করুন", "Save Goal")}</button>
+            </form>
+            <div style="margin-top:14px;">
+              ${goals.map(g => `
+                <div style="padding:8px 0;border-bottom:1px solid var(--border);">
+                  <div style="display:flex;justify-content:space-between;"><strong>${escapeHtml(g.name)}</strong><span>${fmtNum(g.progress || 0)}%</span></div>
+                  <div class="bar-track"><div class="bar-fill" style="width:${g.progress || 0}%;"></div></div>
+                </div>
+              `).join("") || `<p style='color:var(--muted);font-size:var(--fs-sm);'>${t("কোনো লক্ষ্য সেট করা হয়নি।", "No goals set.")}</p>`}
+            </div>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">🔄 ${t("দৈনিক অভ্যাস", "Habit Tracker")}</h2>
+            <form onsubmit="saveHabit(event)">
+              <div class="form-grid">
+                <div class="field"><label>${t("অভ্যাসের নাম *", "Habit Name *")}</label><input name="name" required /></div>
+                <div class="field"><label>${t("স্ট্রেক (দিন)", "Streak (days)")}</label><input type="number" name="streak" value="1" min="0" /></div>
+              </div>
+              <button class="btn btn-teal" type="submit">${t("অভ্যাস যোগ করুন", "Add Habit")}</button>
+            </form>
+            <div style="margin-top:14px;">
+              ${habits.map(h => {
+                const doneToday = (h.completedDates || []).includes(d);
+                return `
+                  <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid var(--border);">
+                    <div>
+                      <input type="checkbox" ${doneToday ? "checked" : ""} onchange="toggleHabitToday('${h.id}', '${d}', this.checked)" />
+                      <strong>${escapeHtml(h.name)}</strong>
+                      <span class="badge">🔥 ${fmtNum(h.streak || 0)}</span>
+                    </div>
+                    <button class="btn btn-sm btn-danger" onclick="deleteRecord('habits','${h.id}')">Del</button>
+                  </div>
+                `;
+              }).join("") || `<p style='color:var(--muted);font-size:var(--fs-sm);'>${t("কোনো অভ্যাস যোগ করা হয়নি।", "No habits added.")}</p>`}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function saveGoal(e) {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      await dbPut("goals", {
+        name: f.get("name").trim(),
+        category: f.get("category") || "General",
+        progress: Number(f.get("progress") || 0)
+      });
+      showToast(t("লক্ষ্য সংরক্ষিত হয়েছে", "Goal saved"));
+      renderCurrentView();
+    }
+
+    async function saveHabit(e) {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      await dbPut("habits", {
+        name: f.get("name").trim(),
+        streak: Number(f.get("streak") || 0),
+        completedDates: []
+      });
+      showToast(t("অভ্যাস সংরক্ষিত হয়েছে", "Habit saved"));
+      renderCurrentView();
+    }
+
+    async function toggleHabitToday(id, dateStr, checked) {
+      const h = (State.cache.habits || []).find(x => x.id === id);
+      if (!h) return;
+      const set = new Set(h.completedDates || []);
+      let streak = Number(h.streak || 0);
+      if (checked) { set.add(dateStr); streak += 1; }
+      else { set.delete(dateStr); streak = Math.max(0, streak - 1); }
+      await dbPut("habits", { ...h, completedDates: Array.from(set), streak });
+      renderCurrentView();
+    }
+
+    /* -------------------- DIARY & NOTES -------------------- */
+    function renderDiaryModule() {
+      const d = State.selectedDate || todayISO();
+      const entry = (State.cache.diary_entries || []).find(x => x.date === d) || {};
+      const allEntries = [...(State.cache.diary_entries || [])].sort((a, b) => b.date.localeCompare(a.date));
+
+      return `
+        <h1 class="page-main-heading">${t("দৈনিক ডায়েরি", "Daily Diary")}</h1>
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">📓 ${t("দৈনিক ডায়েরি", "Daily Diary")} (${d})</h2>
+            <input type="date" aria-label="Diary Date" value="${d}" onchange="State.selectedDate=this.value;renderCurrentView();" />
+          </div>
+          <form onsubmit="saveDiary(event)">
+            <input type="hidden" name="id" value="${entry.id || ""}" />
+            <input type="hidden" name="date" value="${d}" />
+            <div class="field"><label>${t("শিরোনাম / সারসংক্ষেপ", "Title / Highlight")}</label><input name="title" value="${escapeAttr(entry.title || "")}" /></div>
+            <div class="form-grid">
+              <div class="field"><label>${t("আজকের অর্জন", "Achievements")}</label><textarea name="achievements">${escapeHtml(entry.achievements || "")}</textarea></div>
+              <div class="field"><label>${t("আজ কী শিখলাম", "Learnings")}</label><textarea name="learnings">${escapeHtml(entry.learnings || "")}</textarea></div>
+            </div>
+            <div class="field"><label>${t("বিস্তারিত ডায়েরি", "Diary Entry")}</label><textarea name="content" style="min-height:120px;">${escapeHtml(entry.content || "")}</textarea></div>
+            <div class="field"><label>${t("ট্যাগ", "Tags")}</label><input name="tags" value="${escapeAttr((entry.tags || []).join(", "))}" /></div>
+            <button class="btn btn-primary" type="submit">${t("ডায়েরি সংরক্ষণ করুন", "Save Diary")}</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">📖 ${t("পূর্ববর্তী ডায়েরিসমূহ", "Past Entries")}</h2>
+          ${allEntries.map(en => `
+            <div style="border-bottom:1px solid var(--border);padding:10px 0;">
+              <div style="display:flex;justify-content:space-between;align-items:center;">
+                <strong>${en.date} — ${escapeHtml(en.title || "Entry")}</strong>
+                <button class="btn btn-sm" onclick="State.selectedDate='${en.date}';renderCurrentView();">${t("খুলুন", "Open")}</button>
+              </div>
+              <p style="margin:6px 0 0;font-size:var(--fs-sm);color:var(--muted);">${escapeHtml((en.content || "").slice(0, 180))}</p>
+            </div>
+          `).join("") || `<p style='color:var(--muted);'>${t("কোনো ডায়েরি এন্ট্রি নেই।", "No diary entries.")}</p>`}
+        </div>
+      `;
+    }
+
+    async function saveDiary(e) {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      await dbPut("diary_entries", {
+        id: f.get("id") || uid("diary"),
+        date: f.get("date"),
+        title: f.get("title") || "",
+        achievements: f.get("achievements") || "",
+        learnings: f.get("learnings") || "",
+        content: f.get("content") || "",
+        tags: String(f.get("tags") || "").split(",").map(t => t.trim()).filter(Boolean)
+      });
+      showToast(t("ডায়েরি সংরক্ষিত হয়েছে", "Diary saved"));
+      renderCurrentView();
+    }
+
+    function renderNotesModule() {
+      const allNotes = State.cache.notes || [];
+      const folders = Array.from(new Set(allNotes.map(n => n.folder || "General")));
+      const q = (State.noteFilter || "").trim().toLowerCase();
+
+      const filtered = allNotes
+        .filter(n => (State.showArchivedNotes ? Boolean(n.archived) : !n.archived))
+        .filter(n => State.noteFolderFilter === "ALL" || (n.folder || "General") === State.noteFolderFilter)
+        .filter(n => !q || `${n.title || ""} ${n.body || ""} ${n.category || ""} ${(n.tags || []).join(" ")}`.toLowerCase().includes(q))
+        .sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)) || String(b.updatedAt || "").localeCompare(String(a.updatedAt || "")));
+
+      return `
+        <h1 class="page-main-heading">${t("নোট ও ফাইল", "Notes & Attachments")}</h1>
+        <div class="card">
+          <h2 class="card-title">📝 ${t("নতুন নোট তৈরি করুন", "Create Note")}</h2>
+          <form onsubmit="saveNote(event)">
+            <div class="form-grid">
+              <div class="field"><label>${t("শিরোনাম *", "Title *")}</label><input name="title" required /></div>
+              <div class="field"><label>${t("ক্যাটাগরি", "Category")}</label><input name="category" value="General" /></div>
+              <div class="field"><label>${t("ফোল্ডার", "Folder")}</label><input name="folder" value="General" /></div>
+              <div class="field"><label>${t("তারিখ", "Date")}</label><input type="date" name="date" value="${todayISO()}" /></div>
+            </div>
+            <div class="field"><label>${t("বিস্তারিত নোট", "Body")}</label><textarea name="body"></textarea></div>
+            <div class="form-grid">
+              <div class="field"><label>${t("ট্যাগ", "Tags")}</label><input name="tags" /></div>
+              <div class="field"><label>${t("ছবি সংযুক্ত করুন", "Attach Image")}</label><input type="file" name="imageFile" accept="image/*" /></div>
+              <div class="field"><label>${t("ডকুমেন্ট সংযুক্ত করুন", "Attach File")}</label><input type="file" name="docFile" /></div>
+            </div>
+            <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:10px;font-size:var(--fs-sm);">
+              <label><input type="checkbox" name="important" /> ${t("গুরুত্বপূর্ণ", "Important")}</label>
+              <label><input type="checkbox" name="pinned" /> ${t("পিন করে রাখুন", "Pin")}</label>
+            </div>
+            <button class="btn btn-primary" type="submit">${t("নোট সংরক্ষণ করুন", "Save Note")}</button>
+          </form>
+          ${renderCustomButtonsFor(["Notes"])}
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">📂 ${t("সংরক্ষিত নোটসমূহ", "Saved Notes")} (${fmtNum(filtered.length)})</h2>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <input type="text" aria-label="Filter Notes" placeholder="${t("নোট খুঁজুন...", "Search notes...")}" value="${escapeAttr(State.noteFilter)}" oninput="State.noteFilter=this.value;renderCurrentView();" />
+              <select aria-label="Folder" onchange="State.noteFolderFilter=this.value;renderCurrentView();">
+                <option value="ALL">${t("সব ফোল্ডার", "All Folders")}</option>
+                ${folders.map(f => `<option value="${escapeAttr(f)}" ${State.noteFolderFilter === f ? "selected" : ""}>${escapeHtml(f)}</option>`).join("")}
+              </select>
+              <button class="btn btn-sm" onclick="State.showArchivedNotes=!State.showArchivedNotes;renderCurrentView();">
+                ${State.showArchivedNotes ? t("সক্রিয় নোট", "Active") : t("আর্কাইভ", "Archive")}
+              </button>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            ${filtered.map(n => `
+              <div class="card" style="margin-bottom:0;border-color:${n.important ? "var(--gold)" : "var(--border)"};">
+                <div class="card-header" style="margin-bottom:6px;">
+                  <div>${n.pinned ? "📌 " : ""}${n.important ? "⭐ " : ""}<strong>${escapeHtml(n.title)}</strong></div>
+                  <span class="badge">${escapeHtml(n.folder || "General")}</span>
+                </div>
+                <div style="font-size:var(--fs-sm);color:var(--muted);margin-bottom:8px;">${n.date || ""} • ${escapeHtml(n.category || "General")}</div>
+                <p style="font-size:var(--fs-sm);white-space:pre-wrap;margin:0 0 8px;">${escapeHtml(n.body || "")}</p>
+                ${n.imageData ? `<img src="${n.imageData}" alt="${escapeAttr(n.title)}" style="max-width:100%;max-height:200px;border-radius:8px;margin-top:6px;" />` : ""}
+                ${n.docName ? `<div style="font-size:var(--fs-sm);margin-top:6px;">📎 <strong>${escapeHtml(n.docName)}</strong></div>` : ""}
+                <div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;">
+                  <button class="btn btn-sm" onclick="editNoteModal('${n.id}')">Edit</button>
+                  <button class="btn btn-sm" onclick="toggleNotePin('${n.id}')">${n.pinned ? "Unpin" : "Pin"}</button>
+                  <button class="btn btn-sm" onclick="toggleNoteArchive('${n.id}')">${n.archived ? "Restore" : "Archive"}</button>
+                  <button class="btn btn-sm" onclick="openUniversalShareModal('note', '${n.id}')">📤 Share</button>
+                  <button class="btn btn-sm btn-danger" onclick="deleteRecord('notes','${n.id}')">Del</button>
+                </div>
+              </div>
+            `).join("") || `<p style='color:var(--muted);'>${t("কোনো নোট পাওয়া যায়নি।", "No notes found.")}</p>`}
+          </div>
+        </div>
+      `;
+    }
+
+    async function saveNote(e) {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      const imgFile = f.get("imageFile");
+      const docFile = f.get("docFile");
+      let imageData = "";
+      let docName = "";
+      let docData = "";
+
+      if (imgFile && imgFile.size > 0) imageData = await readFileAsDataURL(imgFile);
+      if (docFile && docFile.size > 0) {
+        docName = docFile.name;
+        docData = await readFileAsDataURL(docFile);
+      }
+
+      await dbPut("notes", {
+        title: f.get("title").trim(),
+        category: f.get("category") || "General",
+        folder: f.get("folder") || "General",
+        date: f.get("date") || todayISO(),
+        body: f.get("body") || "",
+        tags: String(f.get("tags") || "").split(",").map(t => t.trim()).filter(Boolean),
+        important: Boolean(f.get("important")),
+        pinned: Boolean(f.get("pinned")),
+        archived: false,
+        imageData,
+        docName,
+        docData
+      });
+      showToast(t("নোট সংরক্ষিত হয়েছে", "Note saved"));
+      renderCurrentView();
+    }
+
+    function editNoteModal(id) {
+      const n = (State.cache.notes || []).find(x => x.id === id);
+      if (!n) return;
+      openModal(t("নোট সম্পাদনা করুন", "Edit Note"), `
+        <form onsubmit="updateNoteSubmit(event, '${n.id}')">
+          <div class="field"><label>${t("শিরোনাম *", "Title *")}</label><input name="title" value="${escapeAttr(n.title)}" required /></div>
+          <div class="form-grid">
+            <div class="field"><label>${t("ক্যাটাগরি", "Category")}</label><input name="category" value="${escapeAttr(n.category || "General")}" /></div>
+            <div class="field"><label>${t("ফোল্ডার", "Folder")}</label><input name="folder" value="${escapeAttr(n.folder || "General")}" /></div>
+          </div>
+          <div class="field"><label>${t("বিস্তারিত নোট", "Body")}</label><textarea name="body">${escapeHtml(n.body || "")}</textarea></div>
+          <div class="field"><label>${t("ট্যাগ", "Tags")}</label><input name="tags" value="${escapeAttr((n.tags || []).join(", "))}" /></div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">${t("আপডেট করুন", "Update")}</button>
+        </form>
+      `);
+    }
+
+    async function updateNoteSubmit(e, id) {
+      e.preventDefault();
+      const n = (State.cache.notes || []).find(x => x.id === id);
+      if (!n) return;
+      const f = new FormData(e.target);
+      await dbPut("notes", {
+        ...n,
+        title: f.get("title").trim(),
+        category: f.get("category") || "General",
+        folder: f.get("folder") || "General",
+        body: f.get("body") || "",
+        tags: String(f.get("tags") || "").split(",").map(t => t.trim()).filter(Boolean)
+      });
+      closeModal();
+      showToast(t("নোট আপডেট হয়েছে", "Note updated"));
+      renderCurrentView();
+    }
+
+    async function toggleNotePin(id) {
+      const n = (State.cache.notes || []).find(x => x.id === id);
+      if (!n) return;
+      await dbPut("notes", { ...n, pinned: !n.pinned });
+      renderCurrentView();
+    }
+
+    async function toggleNoteArchive(id) {
+      const n = (State.cache.notes || []).find(x => x.id === id);
+      if (!n) return;
+      await dbPut("notes", { ...n, archived: !n.archived });
+      renderCurrentView();
+    }
+
+    function readFileAsDataURL(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    /* -------------------- CALENDAR, DAILY REPORT & LIFE HISTORY -------------------- */
+    function renderCalendarModule() {
+      const year = State.calYear;
+      const month = State.calMonth;
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const bnMonths = ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"];
+      const enMonths = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      const weekDays = isEn() ? ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] : ["রবি", "সোম", "মঙ্গল", "বুধ", "বৃহঃ", "শুক্র", "শনি"];
+
+      let cells = "";
+      for (let i = 0; i < firstDay; i++) cells += `<div class="cal-day muted"></div>`;
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const iso = `${year}-${String(month + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+        const stats = computeDayAnalytics(iso);
+        const hasDiary = (State.cache.diary_entries || []).some(x => x.date === iso);
+        const isToday = iso === todayISO();
+
+        cells += `
+          <div class="cal-day ${isToday ? "today" : ""}" tabindex="0" role="button" onclick="openDayReportModal('${iso}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDayReportModal('${iso}');}">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <strong>${fmtNum(day)}</strong>
+              <span style="font-size:12px;color:var(--muted);">${stats.effectiveLogged ? formatHrs(stats.effectiveLogged) + "h" : ""}</span>
+            </div>
+            <div class="cal-dots">
+              ${stats.activities.length ? `<span class="dot" style="background:var(--navy);"></span>` : ""}
+              ${stats.studyMins > 0 ? `<span class="dot" style="background:var(--teal);"></span>` : ""}
+              ${stats.prayedCount > 0 ? `<span class="dot" style="background:var(--gold);"></span>` : ""}
+              ${hasDiary ? `<span class="dot" style="background:#7B1FA2;"></span>` : ""}
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <h1 class="page-main-heading">${t("ক্যালেন্ডার ও দৈনিক ইতিহাস", "Calendar & History")}</h1>
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">📅 ${(isEn() ? enMonths : bnMonths)[month]} ${fmtNum(year)}</h2>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn btn-sm" onclick="State.calYear--;renderCurrentView();">« ${t("বছর", "Yr")}</button>
+              <button class="btn btn-sm" onclick="changeCalMonth(-1)">‹ ${t("মাস", "Mo")}</button>
+              <button class="btn btn-sm btn-teal" onclick="State.calYear=new Date().getFullYear();State.calMonth=new Date().getMonth();renderCurrentView();">${t("আজ", "Today")}</button>
+              <button class="btn btn-sm" onclick="changeCalMonth(1)">${t("মাস", "Mo")} ›</button>
+              <button class="btn btn-sm" onclick="State.calYear++;renderCurrentView();">${t("বছর", "Yr")} »</button>
+            </div>
+          </div>
+          <div class="cal-grid">
+            ${weekDays.map(w => `<div class="cal-head">${w}</div>`).join("")}
+            ${cells}
+          </div>
+        </div>
+      `;
+    }
+
+    function changeCalMonth(delta) {
+      let m = State.calMonth + delta;
+      if (m < 0) { m = 11; State.calYear--; }
+      if (m > 11) { m = 0; State.calYear++; }
+      State.calMonth = m;
+      renderCurrentView();
+    }
+
+    function openDayReportModal(dateStr) {
+      const p = getProfile();
+      const stats = computeDayAnalytics(dateStr);
+      const diary = (State.cache.diary_entries || []).find(x => x.date === dateStr);
+      const prayers = (State.cache.prayers || []).filter(x => x.date === dateStr);
+
+      openModal(`Time Tracker — ${formatDateNice(dateStr)}`, `
+        <div class="report-identity-banner">
+          <div>
+            <div style="font-size:1.05rem;font-weight:700;">${escapeHtml(p.name)}</div>
+            <div style="font-size:var(--fs-sm);opacity:0.9;">${t("ঠিকানা", "Address")}: ${escapeHtml(p.address || "-")}${p.phone ? " • " + t("মোবাইল", "Phone") + ": " + escapeHtml(p.phone) : ""}</div>
+          </div>
+          <div style="text-align:right;font-size:var(--fs-sm);">
+            <div><strong>${t("রিপোর্টের তারিখ", "Report Date")}:</strong> ${formatDateNice(dateStr)}</div>
+            <div>${formatWeekday(dateStr)} (${dateStr})</div>
+          </div>
+        </div>
+        <div class="grid-2" style="margin-bottom:12px;">
+          <div class="stat-box accent-navy"><div class="stat-label">${t("মোট কার্যক্রম", "Activities")}</div><div class="stat-value">${fmtNum(stats.activities.length)}</div></div>
+          <div class="stat-box"><div class="stat-label">${t("রেকর্ডকৃত সময়", "Logged Time")}</div><div class="stat-value">${formatDuration(stats.effectiveLogged)}</div></div>
+          <div class="stat-box accent-blue"><div class="stat-label">${t("পড়াশোনা ও ঘুম", "Study & Sleep")}</div><div class="stat-value">${formatDuration(stats.studyMins)} / ${formatDuration(stats.sleepMins)}</div></div>
+          <div class="stat-box accent-gold"><div class="stat-label">${t("নামাজ আদায়", "Prayers")}</div><div class="stat-value">${fmtNum(prayers.filter(pr => pr.performed).length)} / 5</div></div>
+        </div>
+        <h3 class="card-title" style="margin-bottom:6px;">${t("কার্যক্রমসমূহ", "Activities")}</h3>
+        ${renderActivitiesTable(stats.activities)}
+        <h3 class="card-title" style="margin:12px 0 6px;">${t("ডায়েরি", "Diary")}</h3>
+        <p style="font-size:var(--fs-sm);background:var(--bg);padding:10px;border-radius:8px;">${diary ? escapeHtml((diary.title || "") + (diary.content ? " — " + diary.content : "")) : t("এই তারিখের ডায়েরি লেখা হয়নি।", "No diary entry for this date.")}</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+          <button class="btn btn-sm btn-primary" onclick="closeModal();navigate('my_day','${dateStr}');">${t("My Day-তে খুলুন", "Open My Day")}</button>
+          <button class="btn btn-sm btn-teal" onclick="downloadReportImage('${dateStr}','png','summary')">⬇ PNG</button>
+          <button class="btn btn-sm btn-gold" onclick="downloadReportImage('${dateStr}','jpeg','summary')">⬇ JPG</button>
+          <button class="btn btn-sm" onclick="window.print()">🖨️ PDF</button>
+        </div>
+      `);
+    }
+
+    function renderHistoryModule() {
+      const dates = new Set([
+        ...(State.cache.activities || []).map(a => a.date),
+        ...(State.cache.diary_entries || []).map(d => d.date),
+        ...(State.cache.prayers || []).map(p => p.date)
+      ].filter(Boolean));
+      const sortedDates = Array.from(dates).sort((a, b) => b.localeCompare(a));
+
+      return `
+        <h1 class="page-main-heading">${t("আমার জীবনের ইতিহাস", "My Life History")}</h1>
+        <div class="card">
+          <h2 class="card-title">📜 ${t("সংরক্ষিত দিনের ইতিহাস", "Recorded Days")}</h2>
+          ${sortedDates.length ? `
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>${t("তারিখ", "Date")}</th><th>${t("বার", "Day")}</th><th>${t("কার্যক্রম", "Items")}</th><th>${t("রেকর্ডকৃত সময়", "Logged")}</th><th>${t("পড়াশোনা", "Study")}</th><th>${t("নামাজ", "Prayer")}</th><th>${t("বিস্তারিত", "Report")}</th></tr></thead>
+                <tbody>
+                  ${sortedDates.map(dt => {
+                    const st = computeDayAnalytics(dt);
+                    return `
+                      <tr>
+                        <td><strong>${dt}</strong></td>
+                        <td>${formatWeekday(dt)}</td>
+                        <td>${fmtNum(st.activities.length)}</td>
+                        <td>${formatDuration(st.effectiveLogged)}</td>
+                        <td>${formatDuration(st.studyMins)}</td>
+                        <td>${fmtNum(st.prayedCount)}/5</td>
+                        <td><button class="btn btn-sm" onclick="openDayReportModal('${dt}')">${t("রিপোর্ট দেখুন", "View")}</button></td>
+                      </tr>
+                    `;
+                  }).join("")}
+                </tbody>
+              </table>
+            </div>
+          ` : `<p style='color:var(--muted);'>${t("এখনো কোনো ঐতিহাসিক ডেটা রেকর্ড হয়নি।", "No historical records yet.")}</p>`}
+        </div>
+      `;
+    }
+
+    function openDailyReviewModal() {
+      const d = todayISO();
+      const st = computeDayAnalytics(d);
+      const diary = (State.cache.diary_entries || []).find(x => x.date === d);
+      const sleepRec = (State.cache.sleep_records || []).find(x => x.date === d);
+      const incompleteActs = st.activities.filter(a => a.status !== "Completed");
+
+      openModal(`🌙 ${t("রাত ১০টার দৈনিক রিভিউ", "10 PM Daily Review")} (${formatDateNice(d)})`, `
+        <ul style="font-size:var(--fs-sm);background:var(--bg);padding:12px 12px 12px 26px;border-radius:10px;">
+          <li>${t("ঘুম থেকে ওঠার সময়", "Wake time")}: <strong>${sleepRec?.wakeTime || "-"}</strong> • ${t("মোট ঘুম", "Sleep")}: <strong>${formatDuration(st.sleepMins)}</strong></li>
+          <li>${t("পাঁচ ওয়াক্ত নামাজ", "Prayers")}: <strong>${fmtNum(st.prayedCount)} / 5</strong></li>
+          <li>${t("পড়াশোনা", "Study")}: <strong>${formatDuration(st.studyMins)}</strong> • ${t("রেকর্ডকৃত সময়", "Logged")}: <strong>${formatDuration(st.effectiveLogged)}</strong></li>
+          <li>${t("অসম্পূর্ণ কার্যক্রম", "Incomplete")}: <strong>${fmtNum(incompleteActs.length)}</strong></li>
+          <li>${t("দৈনিক ডায়েরি", "Diary")}: <strong>${diary ? t("সংরক্ষিত আছে", "Saved") : t("এখনো লেখা হয়নি", "Not written")}</strong></li>
+        </ul>
+        <form onsubmit="submitDailyReview(event, '${d}')">
+          <div class="field"><label>${t("আজকের গুরুত্বপূর্ণ ঘটনা কী ছিল?", "Key highlight today?")}</label><input name="highlight" value="${escapeAttr(diary?.title || "")}" /></div>
+          <div class="field"><label>${t("আগামীকালের প্রধান লক্ষ্য কী?", "Top goal for tomorrow?")}</label><input name="nextGoal" /></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-teal" type="submit" style="flex:1;">${t("রিভিউ ও ডায়েরি সংরক্ষণ", "Save Review & Diary")}</button>
+            <button type="button" class="btn btn-sm" onclick="closeModal();openDayReportModal('${d}');">${t("দৈনিক রিপোর্ট", "Day Report")}</button>
+          </div>
+        </form>
+      `);
+    }
+
+    async function submitDailyReview(e, dateStr) {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      const existing = (State.cache.diary_entries || []).find(x => x.date === dateStr) || {};
+      await dbPut("diary_entries", {
+        ...existing,
+        id: existing.id || uid("diary"),
+        date: dateStr,
+        title: f.get("highlight") || existing.title || "Daily Review",
+        content: `${existing.content ? existing.content + "\n" : ""}${t("আগামীকালের লক্ষ্য", "Tomorrow's goal")}: ${f.get("nextGoal") || ""}`.trim()
+      });
+      closeModal();
+      showToast(t("দৈনিক রিভিউ সংরক্ষিত হয়েছে", "Daily review saved"));
+      renderCurrentView();
+    }
+
+    /* -------------------- DETAILED & SUMMARY STATEMENTS + MULTI-FORMAT EXPORT -------------------- */
+    async function setStatementMode(mode) {
+      const s = { ...getSettings(), statementMode: mode === "detailed" ? "detailed" : "summary" };
+      await dbPut("settings", s);
+      renderCurrentView();
+    }
+
+    function renderReportsModule() {
+      const d = State.selectedDate || todayISO();
+      const p = getProfile();
+      const s = getSettings();
+      const mode = s.statementMode === "detailed" ? "detailed" : "summary";
+      const st = computeDayAnalytics(d);
+      const allActs = State.cache.activities || [];
+      const totalAllMins = allActs.reduce((a, b) => a + (b.duration || 0), 0);
+      const dayPrayers = (State.cache.prayers || []).filter(x => x.date === d);
+      const dayDiary = (State.cache.diary_entries || []).find(x => x.date === d);
+      const dayStudy = (State.cache.study_sessions || []).filter(x => x.date === d);
+      const daySleep = (State.cache.sleep_records || []).filter(x => x.date === d);
+
+      return `
+        <h1 class="page-main-heading">${t("স্টেটমেন্ট ও রিপোর্ট", "Statements & Reports")}</h1>
+
+        <div class="card no-print">
+          <div class="card-header">
+            <h2 class="card-title">📥 ${t("স্টেটমেন্ট ধরন ও ডাউনলোড", "Statement Mode & Export")}</h2>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+              <button class="btn btn-sm ${mode === "summary" ? "btn-primary" : ""}" onclick="setStatementMode('summary')">📌 ${t("সংক্ষিপ্ত স্টেটমেন্ট", "Summary Statement")}</button>
+              <button class="btn btn-sm ${mode === "detailed" ? "btn-primary" : ""}" onclick="setStatementMode('detailed')">📑 ${t("বিস্তারিত স্টেটমেন্ট", "Detailed Statement")}</button>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <input type="date" aria-label="Statement Date" value="${d}" onchange="State.selectedDate=this.value;renderCurrentView();" />
+            <button class="btn btn-sm btn-primary" onclick="window.print()">📄 PDF (${mode === "detailed" ? t("বিস্তারিত", "Detailed") : t("সংক্ষিপ্ত", "Summary")})</button>
+            <button class="btn btn-sm btn-teal" onclick="downloadReportImage('${d}','png','${mode}')">🖼 PNG</button>
+            <button class="btn btn-sm btn-gold" onclick="downloadReportImage('${d}','jpeg','${mode}')">📸 JPG</button>
+            <button class="btn btn-sm" onclick="exportStatementCSV('${d}','${mode}')">⬇ CSV</button>
+            <button class="btn btn-sm" onclick="exportStatementJSON('${d}','${mode}')">⬇ JSON</button>
+            <button class="btn btn-sm" onclick="openUniversalShareModal('daily_summary')">📤 ${t("শেয়ার", "Share")}</button>
+          </div>
+        </div>
+
+        <div class="report-sheet" id="printableReportSheet">
+          <div class="report-identity-banner">
+            <div>
+              <div style="font-size:0.85rem;opacity:0.9;">Time Tracker • <span class="badge" style="background:rgba(255,255,255,0.2);color:#FFF;">${mode === "detailed" ? t("বিস্তারিত স্টেটমেন্ট", "Detailed Statement") : t("সংক্ষিপ্ত স্টেটমেন্ট", "Summary Statement")}</span></div>
+              <div style="font-size:1.35rem;font-weight:800;margin-top:4px;">${escapeHtml(p.name || "User")}</div>
+            </div>
+            <div style="text-align:right;font-size:var(--fs-sm);">
+              <div><strong>${t("রিপোর্টের তারিখ", "Report Date")}:</strong> ${formatDateNice(d)}</div>
+              <div>${formatWeekday(d)} • ${getBanglaCalendarDate(d)} (${d})</div>
+            </div>
+          </div>
+
+          <div class="report-identity-grid" style="margin-bottom:16px;">
+            <div class="report-id-chip"><strong>👤 ${t("নাম", "Name")}:</strong> ${escapeHtml(p.name || "-")}</div>
+            <div class="report-id-chip"><strong>📍 ${t("ঠিকানা", "Address")}:</strong> ${escapeHtml(p.address || "-")}</div>
+            <div class="report-id-chip"><strong>📱 ${t("মোবাইল নম্বর", "Mobile")}:</strong> ${escapeHtml(p.phone || "-")}</div>
+            <div class="report-id-chip"><strong>📅 ${t("রিপোর্টের তারিখ", "Date")}:</strong> ${formatDateNice(d)} (${d})</div>
+          </div>
+
+          <div class="grid-3">
+            <div class="stat-box accent-navy"><div class="stat-label">${t("নির্বাচিত দিন", "Selected Day")} (${d})</div><div class="stat-value">${formatDuration(st.effectiveLogged)}</div><div class="stat-sub">${t("অবশিষ্ট", "Untracked")}: ${formatDuration(st.untrackedMins)}</div></div>
+            <div class="stat-box"><div class="stat-label">${t("সর্বমোট কার্যক্রম", "All Activities")}</div><div class="stat-value">${fmtNum(allActs.length)}</div><div class="stat-sub">${t("মোট সময়", "Total")}: ${formatDuration(totalAllMins)}</div></div>
+            <div class="stat-box accent-gold"><div class="stat-label">${t("পড়া, নামাজ ও ঘুম", "Study, Prayer, Sleep")}</div><div class="stat-value">${formatDuration(st.studyMins)}</div><div class="stat-sub">${fmtNum(st.prayedCount)}/5 • ${formatDuration(st.sleepMins)}</div></div>
+          </div>
+
+          <h2 class="card-title" style="margin-bottom:10px;">${t("ক্যাটাগরি অনুযায়ী সময়", "Time by Category")} (${d})</h2>
+          ${Object.entries(st.catMinutes).map(([cat, mins]) => `
+            <div class="dist-row">
+              <strong>${cat}</strong>
+              <div class="bar-track" style="margin-top:0;"><div class="bar-fill" style="width:${Math.min(100, Math.round((mins / Math.max(1, st.rawTotal)) * 100))}%;"></div></div>
+              <span style="text-align:right;font-weight:600;">${formatDuration(mins)}</span>
+            </div>
+          `).join("")}
+
+          ${mode === "detailed" ? `
+            <hr class="section-divider" />
+            <h2 class="card-title" style="margin-bottom:8px;">📋 ${t("বিস্তারিত কার্যক্রম তালিকা", "Detailed Activity Log")} (${d})</h2>
+            ${renderActivitiesTable(st.activities)}
+
+            <hr class="section-divider" />
+            <div class="grid-2" style="margin-bottom:0;">
+              <div>
+                <h3 class="card-title" style="margin-bottom:6px;">🕌 ${t("নামাজের বিবরণ", "Prayer Log")}</h3>
+                <p style="font-size:var(--fs-sm);margin:0;">
+                  ${dayPrayers.length ? dayPrayers.map(pr => `${pr.waqt}: ${pr.performed ? "✓" : "✗"} (${pr.congregation || "-"})`).join(" • ") : t("কোনো নামাজ রেকর্ড নেই", "No prayer records")}
+                </p>
+                <h3 class="card-title" style="margin:10px 0 6px;">📚 ${t("স্টাডি ও ঘুম", "Study & Sleep")}</h3>
+                <p style="font-size:var(--fs-sm);margin:0;">
+                  ${t("স্টাডি সেশন", "Study sessions")}: ${fmtNum(dayStudy.length)} (${formatDuration(st.studyMins)}) • ${t("ঘুম", "Sleep")}: ${fmtNum(daySleep.length)} (${formatDuration(st.sleepMins)})
+                </p>
+              </div>
+              <div>
+                <h3 class="card-title" style="margin-bottom:6px;">📓 ${t("দৈনিক ডায়েরি সারসংক্ষেপ", "Diary Summary")}</h3>
+                <p style="font-size:var(--fs-sm);background:var(--bg);padding:10px;border-radius:8px;margin:0;">
+                  ${dayDiary ? escapeHtml((dayDiary.title || "") + (dayDiary.content ? " — " + dayDiary.content : "")) : t("এই দিনের ডায়েরি লেখা হয়নি।", "No diary entry.")}
+                </p>
+              </div>
+            </div>
+          ` : ""}
+        </div>
+      `;
+    }
+
+    function downloadReportImage(dateStr, format = "png", mode = "summary") {
+      const p = getProfile();
+      const st = computeDayAnalytics(dateStr);
+      const cats = Object.entries(st.catMinutes).filter(([, m]) => m > 0);
+      const detailActs = mode === "detailed" ? st.activities.slice(0, 12) : [];
+      const rowsCount = Math.max(1, cats.length) + (mode === "detailed" ? detailActs.length + 2 : 0);
+
+      const width = 1080;
+      const height = 430 + rowsCount * 38;
+      const canvas = document.createElement("canvas");
+      canvas.width = width;
+      canvas.height = height;
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = "#F3F6FA";
+      ctx.fillRect(0, 0, width, height);
+
+      ctx.fillStyle = "#0F294A";
+      ctx.fillRect(36, 36, width - 72, 152);
+
+      const fontFamily = getComputedStyle(document.documentElement).getPropertyValue("--active-font-stack") || "sans-serif";
+
+      ctx.fillStyle = "#FDE047";
+      ctx.font = `bold 26px ${fontFamily}`;
+      const modeLabel = mode === "detailed" ? t("বিস্তারিত স্টেটমেন্ট", "Detailed Statement") : t("সংক্ষিপ্ত স্টেটমেন্ট", "Summary Statement");
+      ctx.fillText(`Time Tracker — ${modeLabel}`, 64, 80);
+
+      ctx.fillStyle = "#FFFFFF";
+      ctx.font = `bold 21px ${fontFamily}`;
+      ctx.fillText(`${t("নাম", "Name")}: ${p.name || "User"}   |   ${t("তারিখ", "Date")}: ${dateStr} (${formatWeekday(dateStr)})`, 64, 122);
+
+      ctx.fillStyle = "#DCE7F5";
+      ctx.font = `17px ${fontFamily}`;
+      ctx.fillText(`${t("ঠিকানা", "Address")}: ${p.address || "-"}   |   ${t("মোবাইল", "Mobile")}: ${p.phone || "-"}`, 64, 160);
+
+      const summaryItems = [
+        [t("রেকর্ডকৃত সময়", "Logged Time"), formatDuration(st.effectiveLogged)],
+        [t("পড়াশোনা", "Study"), formatDuration(st.studyMins)],
+        [t("নামাজ", "Prayer"), `${fmtNum(st.prayedCount)} / 5`],
+        [t("ঘুম", "Sleep"), formatDuration(st.sleepMins)]
+      ];
+      const boxW = (width - 72 - 48) / 4;
+      summaryItems.forEach(([label, val], idx) => {
+        const bx = 36 + idx * (boxW + 16);
+        const by = 206;
+        ctx.fillStyle = "#FFFFFF";
+        ctx.fillRect(bx, by, boxW, 100);
+        ctx.strokeStyle = "#D5DFEC";
+        ctx.strokeRect(bx, by, boxW, 100);
+
+        ctx.fillStyle = "#475569";
+        ctx.font = `15px ${fontFamily}`;
+        ctx.fillText(label, bx + 16, by + 35);
+
+        ctx.fillStyle = "#0F294A";
+        ctx.font = `bold 21px ${fontFamily}`;
+        ctx.fillText(val, bx + 16, by + 74);
+      });
+
+      const listTop = 326;
+      const listH = height - listTop - 36;
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(36, listTop, width - 72, listH);
+      ctx.strokeStyle = "#D5DFEC";
+      ctx.strokeRect(36, listTop, width - 72, listH);
+
+      ctx.fillStyle = "#0F294A";
+      ctx.font = `bold 19px ${fontFamily}`;
+      ctx.fillText(t("ক্যাটাগরি অনুযায়ী সময়", "Category Breakdown"), 60, listTop + 34);
+
+      const maxMins = Math.max(1, ...cats.map(([, m]) => m));
+      let curY = listTop + 62;
+      cats.forEach(([cat, mins]) => {
+        ctx.fillStyle = "#0F172A";
+        ctx.font = `16px ${fontFamily}`;
+        ctx.fillText(cat, 60, curY + 13);
+
+        const barX = 240;
+        const barW = 580;
+        ctx.fillStyle = "#EDF2F8";
+        ctx.fillRect(barX, curY, barW, 16);
+
+        ctx.fillStyle = "#0D7A6B";
+        ctx.fillRect(barX, curY, Math.max(8, Math.round((mins / maxMins) * barW)), 16);
+
+        ctx.fillStyle = "#0F294A";
+        ctx.font = `bold 15px ${fontFamily}`;
+        ctx.fillText(formatDuration(mins), 840, curY + 13);
+        curY += 36;
+      });
+
+      if (mode === "detailed") {
+        curY += 12;
+        ctx.fillStyle = "#0F294A";
+        ctx.font = `bold 19px ${fontFamily}`;
+        ctx.fillText(t("বিস্তারিত কার্যক্রম", "Detailed Activities"), 60, curY);
+        curY += 28;
+        detailActs.forEach(a => {
+          ctx.fillStyle = "#0F172A";
+          ctx.font = `15px ${fontFamily}`;
+          const line = `${a.startTime || "--"}-${a.endTime || "--"} | ${a.name} [${a.category}] — ${formatDuration(a.duration)}`;
+          ctx.fillText(line.slice(0, 95), 60, curY);
+          curY += 30;
+        });
+      }
+
+      const mime = format === "jpeg" ? "image/jpeg" : "image/png";
+      const ext = format === "jpeg" ? "jpg" : "png";
+      const dataUrl = canvas.toDataURL(mime, 0.94);
+      const link = document.createElement("a");
+      link.download = `time-tracker-${mode}-${dateStr}.${ext}`;
+      link.href = dataUrl;
+      link.click();
+      showToast(`${ext.toUpperCase()} (${mode}) downloaded`);
+    }
+
+    function exportStatementJSON(dateStr, mode = "summary") {
+      const st = computeDayAnalytics(dateStr);
+      const payload = {
+        app: "Time Tracker",
+        statementType: mode,
+        profile: getProfile(),
+        date: dateStr,
+        summary: {
+          effectiveLoggedMins: st.effectiveLogged,
+          untrackedMins: st.untrackedMins,
+          studyMins: st.studyMins,
+          sleepMins: st.sleepMins,
+          prayerMins: st.prayerMins,
+          prayedCount: st.prayedCount,
+          catMinutes: st.catMinutes
+        },
+        detailed: mode === "detailed" ? {
+          activities: st.activities,
+          diary: (State.cache.diary_entries || []).filter(x => x.date === dateStr),
+          prayers: (State.cache.prayers || []).filter(x => x.date === dateStr)
+        } : undefined
+      };
+      downloadBlob(`time-tracker-${mode}-${dateStr}.json`, JSON.stringify(payload, null, 2), "application/json");
+    }
+
+    function exportStatementCSV(dateStr, mode = "summary") {
+      const st = computeDayAnalytics(dateStr);
+      if (mode === "summary") {
+        const rows = [["category", "duration_mins"]];
+        Object.entries(st.catMinutes).forEach(([cat, mins]) => rows.push([cat, mins]));
+        const csv = "\uFEFF" + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+        downloadBlob(`time-tracker-summary-${dateStr}.csv`, csv, "text/csv;charset=utf-8;");
+        return;
+      }
+      const rows = [["id", "date", "category", "name", "startTime", "endTime", "duration_mins", "status", "notes"]];
+      st.activities.forEach(a => {
+        rows.push([a.id, a.date, a.category, a.name, a.startTime || "", a.endTime || "", a.duration || 0, a.status || "", (a.notes || "").replace(/\r?\n/g, " ")]);
+      });
+      const csv = "\uFEFF" + rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(",")).join("\n");
+      downloadBlob(`time-tracker-detailed-${dateStr}.csv`, csv, "text/csv;charset=utf-8;");
+    }
+
+    function exportFullJSON() {
+      const data = {};
+      STORES.forEach(s => { data[s] = State.cache[s] || []; });
+      const payload = { app: "Time Tracker", version: "2.4.0", exportedAt: new Date().toISOString(), data };
+      downloadBlob(`time-tracker-full-backup-${todayISO()}.json`, JSON.stringify(payload, null, 2), "application/json");
+    }
+
+    function downloadBlob(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(`${filename} downloaded`);
+    }
+
+    /* -------------------- UNIVERSAL SHARE SYSTEM -------------------- */
+    function buildSharePayloadText(mode, targetId = null) {
+      const d = State.selectedDate || todayISO();
+      const p = getProfile();
+      const st = computeDayAnalytics(d);
+      const siteUrl = "https://salmanfarshi1630.github.io/";
+      if (mode === "note" && targetId) {
+        const n = (State.cache.notes || []).find(x => x.id === targetId);
+        if (n) return `${n.title}\n\n${n.body || ""}\n\n— Time Tracker`;
+      }
+      if (mode === "daily_summary") {
+        return `Time Tracker (${d})\n${p.name} | ${p.address || "-"}\nLogged: ${formatDuration(st.effectiveLogged)} | Study: ${formatDuration(st.studyMins)} | Prayer: ${st.prayedCount}/5 | Sleep: ${formatDuration(st.sleepMins)}\n${siteUrl}`;
+      }
+      return `Time Tracker — Personal Time & Life Statement App\n${siteUrl}`;
+    }
+
+    async function openUniversalShareModal(mode, targetId = null) {
+      const text = buildSharePayloadText(mode, targetId);
+      const siteUrl = "https://salmanfarshi1630.github.io/";
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "Time Tracker", text, url: siteUrl });
+          return;
+        } catch (err) {
+          if (err && err.name === "AbortError") return;
+        }
+      }
+      openModal(`📤 ${t("শেয়ার ও কপি", "Share & Copy")}`, `
+        <div class="field"><textarea id="shareTextArea" style="min-height:110px;">${escapeHtml(text)}</textarea></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-sm btn-primary" onclick="copyShareText()">📋 Copy Text</button>
+          <button class="btn btn-sm" onclick="copyShareLink()">🔗 Copy Link</button>
+          <button class="btn btn-sm btn-teal" onclick="downloadShareTxt()">⬇ Download TXT</button>
+        </div>
+      `);
+    }
+
+    async function copyShareText() {
+      const val = document.getElementById("shareTextArea")?.value || "";
+      if (navigator.clipboard) await navigator.clipboard.writeText(val);
+      showToast(t("কপি করা হয়েছে", "Copied"));
+    }
+
+    async function copyShareLink() {
+      if (navigator.clipboard) await navigator.clipboard.writeText("https://salmanfarshi1630.github.io/");
+      showToast(t("লিংক কপি করা হয়েছে", "Link copied"));
+    }
+
+    function downloadShareTxt() {
+      const val = document.getElementById("shareTextArea")?.value || "";
+      downloadBlob(`time-tracker-share-${todayISO()}.txt`, val, "text/plain;charset=utf-8;");
+    }
+
+    /* -------------------- BACKUP & RESTORE -------------------- */
+    function renderBackupModule() {
+      return `
+        <h1 class="page-main-heading">${t("ব্যাকআপ ও রিস্টোর সেন্টার", "Backup & Restore")}</h1>
+        <div class="card">
+          <h2 class="card-title">💾 Full Backup & Restore</h2>
+          <p style="font-size:var(--fs-sm);color:var(--muted);">
+            ${t("সব ডেটা এই ডিভাইসের IndexedDB-তে সংরক্ষিত আছে। রিস্টোর করার আগে ব্যাকআপ নেওয়ার পরামর্শ দেওয়া হচ্ছে।", "All data is stored locally in IndexedDB. Backing up first is recommended.")}
+          </p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px;">
+            <button class="btn btn-primary" onclick="exportFullJSON()">⬇ ${t("Full JSON ব্যাকআপ", "Download Full JSON")}</button>
+          </div>
+          <div class="field">
+            <label for="restoreFileInput">${t("JSON ব্যাকআপ ফাইল নির্বাচন করুন", "Select JSON Backup File")}</label>
+            <input type="file" id="restoreFileInput" accept=".json,application/json" onchange="handleRestoreFile(event)" />
+          </div>
+        </div>
+      `;
+    }
+
+    async function handleRestoreFile(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const confirmed = confirm(t("ব্যাকআপ ফাইল থেকে ডেটা Restore করতে চান?", "Restore data from this backup file?"));
+      if (!confirmed) {
+        e.target.value = "";
+        return;
+      }
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        const dataset = parsed.data || parsed;
+        let restoredCount = 0;
+
+        for (const storeName of STORES) {
+          const items = dataset[storeName];
+          if (Array.isArray(items)) {
+            for (const item of items) {
+              if (item && item.id) {
+                await dbPut(storeName, item);
+                restoredCount++;
+              }
+            }
+          }
+        }
+        applyTheme(getSettings().theme);
+        applyLanguageAndFont();
+        buildNavigation();
+        showToast(`${t("রিস্টোর সম্পন্ন হয়েছে", "Restored")} (${fmtNum(restoredCount)})`);
+        renderCurrentView();
+      } catch (_) {
+        showToast(t("সঠিক JSON ব্যাকআপ ফাইল নয়", "Invalid JSON backup file"));
+      }
+    }
+
+    /* -------------------- PROFILE MODULE -------------------- */
+    function renderProfileModule() {
+      const p = getProfile();
+      const s = getSettings();
+      const totalActs = (State.cache.activities || []).length;
+      const totalStudyMins = (State.cache.study_sessions || []).reduce((a, b) => a + (b.duration || 0), 0);
+      const totalNotes = (State.cache.notes || []).length;
+      const totalDiary = (State.cache.diary_entries || []).length;
+
+      return `
+        <h1 class="page-main-heading">${t("প্রোফাইল", "Profile")}</h1>
+
+        <div class="card">
+          <div class="profile-hero">
+            ${p.photoData
+              ? `<img src="${p.photoData}" alt="${escapeAttr(p.name)}" class="profile-avatar" />`
+              : `<div class="profile-avatar" aria-hidden="true">👤</div>`}
+            <div class="profile-meta">
+              <h2 class="card-title" style="font-size:var(--fs-h2);">${escapeHtml(p.name)}</h2>
+              <div style="font-size:var(--fs-sm);color:var(--muted);margin-top:2px;">${escapeHtml(p.intro || "")}</div>
+              <div style="font-size:var(--fs-sm);color:var(--teal);margin-top:4px;">
+                ${p.address ? "📍 " + escapeHtml(p.address) : ""}${p.phone ? " • 📱 " + escapeHtml(p.phone) : ""}
+              </div>
+              <div style="font-size:var(--fs-sm);color:var(--muted);margin-top:2px;">
+                ${p.profession ? escapeHtml(p.profession) : ""}${p.education ? " • " + escapeHtml(p.education) : ""}
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-sm btn-primary" onclick="navigate('settings')">⚙️ ${t("সেটিংস", "Settings")}</button>
+              <button class="btn btn-sm" onclick="navigate('backup')">💾 ${t("ব্যাকআপ", "Backup")}</button>
+            </div>
+          </div>
+
+          <hr class="section-divider" />
+
+          <div class="grid-4" style="margin-bottom:0;">
+            <div class="stat-box accent-navy"><div class="stat-label">${t("মোট কার্যক্রম", "Activities")}</div><div class="stat-value">${fmtNum(totalActs)}</div></div>
+            <div class="stat-box"><div class="stat-label">${t("মোট পড়াশোনা", "Study")}</div><div class="stat-value">${formatDuration(totalStudyMins)}</div></div>
+            <div class="stat-box accent-blue"><div class="stat-label">${t("মোট নোট", "Notes")}</div><div class="stat-value">${fmtNum(totalNotes)}</div></div>
+            <div class="stat-box accent-gold"><div class="stat-label">${t("ডায়েরি এন্ট্রি", "Diary")}</div><div class="stat-value">${fmtNum(totalDiary)}</div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">✏️ ${t("ব্যক্তিগত তথ্য ও ভাষা/ফন্ট", "Profile Details, Language & Bangla Font")}</h2>
+            ${p.photoData ? `<button type="button" class="btn btn-sm btn-danger" onclick="removeProfilePhoto()">${t("ছবি মুছুন", "Remove Photo")}</button>` : ""}
+          </div>
+          <form onsubmit="saveProfile(event)">
+            <div class="form-grid">
+              <div class="field"><label>${t("নাম *", "Name *")}</label><input name="name" value="${escapeAttr(p.name)}" required /></div>
+              <div class="field"><label>${t("ঠিকানা", "Address")}</label><input name="address" value="${escapeAttr(p.address || "")}" /></div>
+              <div class="field"><label>${t("মোবাইল নম্বর", "Mobile Number")}</label><input name="phone" type="tel" value="${escapeAttr(p.phone || "")}" placeholder="01XXXXXXXXX" /></div>
+              <div class="field"><label>${t("পরিচিতি", "Intro")}</label><input name="intro" value="${escapeAttr(p.intro || "")}" /></div>
+            </div>
+            <div class="form-grid">
+              <div class="field"><label>${t("ভাষা", "Language")}</label>
+                <select name="language">
+                  <option value="bn" ${s.language !== "en" ? "selected" : ""}>বাংলা (Bangla)</option>
+                  <option value="en" ${s.language === "en" ? "selected" : ""}>English</option>
+                </select>
+              </div>
+              <div class="field"><label>${t("বাংলা ফন্ট (৩টি ফন্ট)", "Bangla Font (3 Fonts)")}</label>
+                <select name="banglaFont" onchange="previewBanglaFontChange(this.value)">
+                  <option value="nikosh" ${s.banglaFont === "nikosh" ? "selected" : ""}>Nikosh (নিকষ)</option>
+                  <option value="noto" ${s.banglaFont === "noto" ? "selected" : ""}>Noto Sans Bengali</option>
+                  <option value="hind" ${s.banglaFont === "hind" ? "selected" : ""}>Hind Siliguri</option>
+                </select>
+              </div>
+              <div class="field"><label>${t("পেশা", "Profession")}</label><input name="profession" value="${escapeAttr(p.profession || "")}" /></div>
+              <div class="field"><label>${t("শিক্ষা", "Education")}</label><input name="education" value="${escapeAttr(p.education || "")}" /></div>
+            </div>
+            <div class="form-grid">
+              <div class="field"><label>${t("যোগাযোগ / ওয়েবসাইট", "Contact / Website")}</label><input name="contact" value="${escapeAttr(p.contact || "")}" /></div>
+              <div class="field"><label>${t("প্রোফাইল ছবি", "Profile Photo")}</label><input type="file" name="photoFile" accept="image/*" /></div>
+              <div class="field"><label>${t("দৈনিক পড়াশোনার লক্ষ্য (ঘণ্টা)", "Daily Study Goal (hrs)")}</label><input type="number" step="0.5" name="dailyStudyGoalHrs" value="${p.dailyStudyGoalHrs || 4}" /></div>
+              <div class="field"><label>${t("দৈনিক ঘুমের লক্ষ্য (ঘণ্টা)", "Daily Sleep Goal (hrs)")}</label><input type="number" step="0.5" name="dailySleepGoalHrs" value="${p.dailySleepGoalHrs || 7.5}" /></div>
+            </div>
+            <div class="field"><label>${t("নিজের সম্পর্কে", "About")}</label><textarea name="description">${escapeHtml(p.description || "")}</textarea></div>
+            <button class="btn btn-primary" type="submit">${t("প্রোফাইল সংরক্ষণ করুন", "Save Profile")}</button>
+          </form>
+        </div>
+      `;
+    }
+
+    async function removeProfilePhoto() {
+      if (!confirm(t("প্রোফাইল ছবি মুছে ফেলতে চান?", "Remove profile photo?"))) return;
+      await dbPut("profile", { ...getProfile(), photoData: "" });
+      showToast(t("প্রোফাইল ছবি মুছে ফেলা হয়েছে", "Photo removed"));
+      renderCurrentView();
+    }
+
+    async function saveProfile(e) {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      const cur = getProfile();
+      const s = { ...getSettings() };
+      let photoData = cur.photoData || "";
+      const file = f.get("photoFile");
+      if (file && file.size > 0) photoData = await readFileAsDataURL(file);
+
+      s.language = f.get("language") === "en" ? "en" : "bn";
+      s.banglaFont = ["nikosh", "noto", "hind"].includes(f.get("banglaFont")) ? f.get("banglaFont") : "nikosh";
+      await dbPut("settings", s);
+
+      await dbPut("profile", {
+        ...cur,
+        name: f.get("name").trim(),
+        address: (f.get("address") || "").trim(),
+        phone: (f.get("phone") || "").trim(),
+        photoData,
+        intro: f.get("intro") || "",
+        profession: f.get("profession") || "",
+        education: f.get("education") || "",
+        contact: f.get("contact") || "",
+        description: f.get("description") || "",
+        language: s.language,
+        dailyStudyGoalHrs: Number(f.get("dailyStudyGoalHrs") || 4),
+        dailySleepGoalHrs: Number(f.get("dailySleepGoalHrs") || 7.5)
+      });
+
+      applyLanguageAndFont();
+      buildNavigation();
+      showToast(t("প্রোফাইল সংরক্ষিত হয়েছে", "Profile saved"));
+      renderCurrentView();
+    }
+
+    /* -------------------- SETTINGS MODULE -------------------- */
+    function renderSettingsModule() {
+      const s = getSettings();
+      const p = getProfile();
+      const notices = s.notices || [];
+      const buttons = s.customButtons || [];
+
+      return `
+        <h1 class="page-main-heading">${t("সেটিংস", "Settings")}</h1>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">👤 ${t("প্রোফাইলের তথ্য (নাম, ঠিকানা ও মোবাইল নম্বর)", "Profile Identity (Name, Address & Mobile)")}</h2>
+            <button class="btn btn-sm" onclick="navigate('profile')">${t("সম্পূর্ণ প্রোফাইল", "Full Profile")}</button>
+          </div>
+          <form onsubmit="saveProfileFromSettings(event)">
+            <div class="form-grid">
+              <div class="field"><label>${t("নাম *", "Name *")}</label><input name="name" value="${escapeAttr(p.name || "")}" required /></div>
+              <div class="field"><label>${t("ঠিকানা", "Address")}</label><input name="address" value="${escapeAttr(p.address || "")}" /></div>
+              <div class="field"><label>${t("মোবাইল নম্বর", "Mobile Number")}</label><input name="phone" type="tel" value="${escapeAttr(p.phone || "")}" /></div>
+            </div>
+            <button class="btn btn-teal btn-sm" type="submit">${t("প্রোফাইল তথ্য সেভ করুন", "Save Identity")}</button>
+          </form>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h2 class="card-title">⚙️ ${t("ভাষা, ৩টি বাংলা ফন্ট, থিম ও PIN", "Language, 3 Bangla Fonts, Theme & PIN")}</h2>
+            <form onsubmit="saveGeneralSettings(event)">
+              <div class="form-grid">
+                <div class="field"><label>${t("ভাষা", "Language")}</label>
+                  <select name="language">
+                    <option value="bn" ${s.language !== "en" ? "selected" : ""}>বাংলা (Bangla)</option>
+                    <option value="en" ${s.language === "en" ? "selected" : ""}>English</option>
+                  </select>
+                </div>
+                <div class="field"><label>${t("বাংলা ফন্ট", "Bangla Font")}</label>
+                  <select name="banglaFont" onchange="previewBanglaFontChange(this.value)">
+                    <option value="nikosh" ${s.banglaFont === "nikosh" ? "selected" : ""}>Nikosh (নিকষ)</option>
+                    <option value="noto" ${s.banglaFont === "noto" ? "selected" : ""}>Noto Sans Bengali</option>
+                    <option value="hind" ${s.banglaFont === "hind" ? "selected" : ""}>Hind Siliguri</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-grid">
+                <div class="field"><label>${t("থিম", "Theme")}</label>
+                  <select name="theme">
+                    <option value="light" ${s.theme === "light" ? "selected" : ""}>Light</option>
+                    <option value="dark" ${s.theme === "dark" ? "selected" : ""}>Dark</option>
+                  </select>
+                </div>
+                <div class="field"><label>${t("দৈনিক রিভিউ সময়", "Review Time")}</label><input type="time" name="reminderTime" value="${s.reminderTime || "22:00"}" /></div>
+              </div>
+              <div class="field"><label><input type="checkbox" name="reminderEnabled" ${s.reminderEnabled !== false ? "checked" : ""} /> ${t("দৈনিক রিভিউ রিমাইন্ডার সক্রিয় রাখুন", "Enable daily review reminder")}</label></div>
+              <div class="field">
+                <label>${t("Local PIN (ঐচ্ছিক)", "Local PIN (Optional)")}</label>
+                <input type="password" name="newPin" inputmode="numeric" maxlength="8" placeholder="${t("নতুন PIN লিখুন", "Enter new PIN")}" />
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-primary" type="submit">${t("সেটিংস সংরক্ষণ", "Save Settings")}</button>
+                ${s.pinHash ? `<button type="button" class="btn btn-sm" onclick="clearPin()">${t("PIN মুছুন", "Clear PIN")}</button>` : ""}
+              </div>
+            </form>
+          </div>
+
+          <div class="card">
+            <h2 class="card-title">📌 ${t("নোটিশ বোর্ড ব্যবস্থাপনা", "Notice Management")}</h2>
+            <form onsubmit="addNotice(event)">
+              <div class="field"><label>${t("শিরোনাম *", "Title *")}</label><input name="title" required /></div>
+              <div class="field"><label>${t("বিস্তারিত *", "Body *")}</label><input name="body" required /></div>
+              <div class="form-grid">
+                <div class="field"><label>Priority</label>
+                  <select name="priority"><option value="urgent">Urgent</option><option value="important">Important</option><option value="normal">Normal</option></select>
+                </div>
+                <div class="field"><label>${t("শুরু", "Start")}</label><input type="date" name="startDate" /></div>
+                <div class="field"><label>${t("শেষ", "End")}</label><input type="date" name="endDate" /></div>
+              </div>
+              <button class="btn btn-gold btn-sm" type="submit">+ ${t("নোটিশ যোগ করুন", "Add Notice")}</button>
+            </form>
+            <div style="margin-top:12px;">
+              ${notices.map(n => `
+                <div style="display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:var(--fs-sm);gap:8px;">
+                  <span><strong>[${escapeHtml(n.priority || "normal")}] ${escapeHtml(n.title)}</strong> — ${escapeHtml(n.body)}</span>
+                  <div style="display:flex;gap:4px;">
+                    <button class="btn btn-sm" onclick="toggleNoticeEnabled('${n.id}')">${n.enabled !== false ? "Disable" : "Enable"}</button>
+                    <button class="btn btn-sm btn-danger" onclick="removeNotice('${n.id}')">Del</button>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="card-title">🔘 ${t("কাস্টম বাটন বিল্ডার", "Custom Button Builder")}</h2>
+          <form onsubmit="addCustomButton(event)">
+            <div class="form-grid">
+              <div class="field"><label>${t("বাটনের নাম *", "Button Name *")}</label><input name="name" required /></div>
+              <div class="field"><label>Icon</label><input name="icon" value="⚡" /></div>
+              <div class="field"><label>${t("গন্তব্য", "Destination")}</label>
+                <select name="destination">
+                  ${NAV_ITEMS.map(ni => `<option value="${ni.id}">${isEn() ? ni.label : ni.bn}</option>`).join("")}
+                </select>
+              </div>
+              <div class="field"><label>${t("অবস্থান", "Position")}</label>
+                <select name="position"><option value="Quick Actions">Quick Actions</option><option value="Dashboard">Dashboard</option><option value="Notes">Notes</option></select>
+              </div>
+            </div>
+            <div class="form-grid">
+              <div class="field"><label>${t("বিবরণ", "Description")}</label><input name="description" /></div>
+              <div class="field"><label>${t("রং", "Color")}</label><input type="color" name="color" value="#0D7A6B" /></div>
+              <div class="field"><label>${t("ক্রম", "Order")}</label><input type="number" name="order" value="${buttons.length + 1}" min="1" /></div>
+            </div>
+            <button class="btn btn-teal btn-sm" type="submit">+ ${t("কাস্টম বাটন তৈরি করুন", "Create Button")}</button>
+          </form>
+          <div style="margin-top:12px;">
+            ${buttons.map(b => `
+              <div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--border);font-size:var(--fs-sm);">
+                <span>${escapeHtml(b.icon || "⚡")} <strong>${escapeHtml(b.name)}</strong> (${escapeHtml(b.position || "Quick Actions")} → ${escapeHtml(b.destination || "dashboard")})</span>
+                <div style="display:flex;gap:4px;">
+                  <button class="btn btn-sm" onclick="duplicateCustomButton('${b.id}')">Copy</button>
+                  <button class="btn btn-sm btn-danger" onclick="deleteCustomButton('${b.id}')">Del</button>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="card" style="border-color:var(--danger);">
+          <h2 class="card-title" style="color:var(--danger);">⚠️ ${t("অ্যাপ রিসেট", "App Reset")}</h2>
+          <p style="font-size:var(--fs-sm);color:var(--muted);">${t("এটি করলে সব সংরক্ষিত ডেটা স্থায়ীভাবে মুছে যাবে। আগে ব্যাকআপ নিন।", "This permanently erases all local data. Export a backup first.")}</p>
+          <button class="btn btn-danger btn-sm" onclick="resetAllAppData()">${t("সব ডেটা রিসেট করুন", "Reset All Data")}</button>
+        </div>
+      `;
+    }
+
+    async function saveProfileFromSettings(e) {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      const cur = getProfile();
+      await dbPut("profile", {
+        ...cur,
+        name: String(f.get("name") || "").trim() || cur.name,
+        address: String(f.get("address") || "").trim(),
+        phone: String(f.get("phone") || "").trim()
+      });
+      showToast(t("প্রোফাইল তথ্য সংরক্ষিত হয়েছে", "Identity saved"));
+      renderCurrentView();
+    }
+
+    async function saveGeneralSettings(e) {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      const s = { ...getSettings() };
+      s.language = f.get("language") === "en" ? "en" : "bn";
+      s.banglaFont = ["nikosh", "noto", "hind"].includes(f.get("banglaFont")) ? f.get("banglaFont") : "nikosh";
+      s.theme = f.get("theme");
+      s.reminderTime = f.get("reminderTime") || "22:00";
+      s.reminderEnabled = Boolean(f.get("reminderEnabled"));
+      const pinVal = String(f.get("newPin") || "").trim();
+      if (pinVal) s.pinHash = await hashPin(pinVal);
+      await dbPut("settings", s);
+      applyTheme(s.theme);
+      applyLanguageAndFont();
+      buildNavigation();
+      showToast(t("সেটিংস সংরক্ষিত হয়েছে", "Settings saved"));
+      renderCurrentView();
+    }
+
+    async function clearPin() {
+      await dbPut("settings", { ...getSettings(), pinHash: null });
+      showToast(t("PIN লক মুছে ফেলা হয়েছে", "PIN cleared"));
+      renderCurrentView();
+    }
+
+    async function addNotice(e) {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      const s = { ...getSettings() };
+      s.notices = [...(s.notices || []), {
+        id: uid("ntc"),
+        title: f.get("title").trim(),
+        body: f.get("body").trim(),
+        priority: f.get("priority") || "normal",
+        startDate: f.get("startDate") || "",
+        endDate: f.get("endDate") || "",
+        enabled: true,
+        archived: false
+      }];
+      await dbPut("settings", s);
+      showToast(t("নোটিশ যুক্ত হয়েছে", "Notice added"));
+      renderCurrentView();
+    }
+
+    async function toggleNoticeEnabled(id) {
+      const s = { ...getSettings() };
+      s.notices = (s.notices || []).map(n => n.id === id ? { ...n, enabled: n.enabled === false } : n);
+      await dbPut("settings", s);
+      renderCurrentView();
+    }
+
+    async function removeNotice(id) {
+      const s = { ...getSettings() };
+      s.notices = (s.notices || []).filter(n => n.id !== id);
+      await dbPut("settings", s);
+      showToast(t("নোটিশ মুছে ফেলা হয়েছে", "Notice removed"));
+      renderCurrentView();
+    }
+
+    async function addCustomButton(e) {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      const s = { ...getSettings() };
+      s.customButtons = [...(s.customButtons || []), {
+        id: uid("cb"),
+        name: f.get("name").trim(),
+        icon: f.get("icon") || "⚡",
+        destination: f.get("destination") || "dashboard",
+        actionType: "navigate",
+        position: f.get("position") || "Quick Actions",
+        description: f.get("description") || "",
+        color: f.get("color") || "#0D7A6B",
+        order: Number(f.get("order") || 1),
+        visible: true
+      }];
+      await dbPut("settings", s);
+      showToast(t("কাস্টম বাটন তৈরি হয়েছে", "Custom button created"));
+      renderCurrentView();
+    }
+
+    async function duplicateCustomButton(id) {
+      const s = { ...getSettings() };
+      const orig = (s.customButtons || []).find(b => b.id === id);
+      if (!orig) return;
+      s.customButtons = [...(s.customButtons || []), { ...orig, id: uid("cb"), name: `${orig.name} (Copy)` }];
+      await dbPut("settings", s);
+      renderCurrentView();
+    }
+
+    async function deleteCustomButton(id) {
+      const s = { ...getSettings() };
+      s.customButtons = (s.customButtons || []).filter(b => b.id !== id);
+      await dbPut("settings", s);
+      renderCurrentView();
+    }
+
+    async function resetAllAppData() {
+      if (!confirm(t("আপনি কি সত্যিই সব ডেটা মুছে অ্যাপ রিসেট করতে চান?", "Reset all data permanently?"))) return;
+      for (const storeName of STORES) {
+        await dbClearStore(storeName);
+      }
+      await seedDefaultsIfNeeded();
+      await refreshAllCache();
+      applyTheme("light");
+      applyLanguageAndFont();
+      buildNavigation();
+      showToast(t("অ্যাপ রিসেট সম্পন্ন হয়েছে", "App reset complete"));
+      navigate("dashboard");
+    }
+
+    /* -------------------- SEARCH, THEME, CLOCK, LOCK & PWA -------------------- */
+    function handleGlobalSearch(q) {
+      const query = q.trim().toLowerCase();
+      if (!query) return;
+      const matches = [];
+      (State.cache.activities || []).forEach(a => {
+        if (`${a.name} ${a.category} ${a.notes || ""}`.toLowerCase().includes(query)) matches.push(`[${a.date}] ${a.name}`);
+      });
+      (State.cache.diary_entries || []).forEach(d => {
+        if (`${d.title || ""} ${d.content || ""}`.toLowerCase().includes(query)) matches.push(`[Diary • ${d.date}] ${d.title || "Entry"}`);
+      });
+      (State.cache.notes || []).forEach(n => {
+        if (`${n.title || ""} ${n.body || ""} ${(n.tags || []).join(" ")}`.toLowerCase().includes(query)) matches.push(`[Note • ${n.date || ""}] ${n.title}`);
+      });
+
+      openModal(`🔍 "${escapeHtml(q)}"`, matches.length
+        ? `<ul style="padding-left:18px;">${matches.slice(0, 30).map(m => `<li style="margin-bottom:6px;">${escapeHtml(m)}</li>`).join("")}</ul>`
+        : `<p style="color:var(--muted);">${t("কোনো তথ্য পাওয়া যায়নি।", "No matching items.")}</p>`
+      );
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme === "dark" ? "dark" : "light");
+    }
+
+    async function toggleTheme() {
+      const s = { ...getSettings() };
+      s.theme = s.theme === "dark" ? "light" : "dark";
+      await dbPut("settings", s);
+      applyTheme(s.theme);
+      renderCurrentView();
+    }
+
+    function updateNetworkPill() {
+      const pill = document.getElementById("netStatusPill");
+      if (!pill) return;
+      const online = navigator.onLine;
+      pill.className = `pill ${online ? "online" : "offline"}`;
+      pill.textContent = online ? "● Online" : "● Offline";
+    }
+
+    function updateLiveClock() {
+      const el = document.getElementById("liveClockBadge");
+      if (!el) return;
+      const now = new Date();
+      el.textContent = `🕒 ${now.toLocaleTimeString(isEn() ? "en-US" : "bn-BD", { hour: "2-digit", minute: "2-digit", second: "2-digit" })}`;
+    }
+
+    async function checkPinLock() {
+      if (getSettings().pinHash) document.getElementById("lockScreen").classList.add("open");
+    }
+
+    async function unlockApp() {
+      const pin = document.getElementById("unlockPinInput").value;
+      const h = await hashPin(pin);
+      if (h === getSettings().pinHash) {
+        document.getElementById("lockScreen").classList.remove("open");
+        document.getElementById("unlockPinInput").value = "";
+      } else {
+        document.getElementById("lockError").textContent = t("PIN সঠিক নয়", "Invalid PIN");
+      }
+    }
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      State.deferredPrompt = e;
+      showToast(t("অ্যাপটি ইনস্টল করার জন্য 'অ্যাপ ইনস্টল' বাটনে চাপুন", "Tap Install App to add Time Tracker"));
+    });
+
+    async function installPWA() {
+      if (State.deferredPrompt) {
+        State.deferredPrompt.prompt();
+        await State.deferredPrompt.userChoice;
+        State.deferredPrompt = null;
+        return;
+      }
+      openModal("📲 Time Tracker — Install", `
+        <ul style="font-size:var(--fs-sm);padding-left:18px;">
+          <li><strong>Android (Chrome / Edge):</strong> ⋮ → <strong>Install app</strong> / <strong>Add to Home screen</strong>.</li>
+          <li><strong>iPhone (Safari):</strong> Share → <strong>Add to Home Screen</strong>.</li>
+          <li><strong>Desktop (Chrome / Edge):</strong> Address bar <strong>Install</strong> icon.</li>
+        </ul>
+      `);
+    }
+
+    function applyServiceWorkerUpdate() {
+      if (State.waitingSW) {
+        State.waitingSW.postMessage({ type: "SKIP_WAITING" });
+      }
+    }
+
+    function registerServiceWorker() {
+      if (!("serviceWorker" in navigator)) return;
+      navigator.serviceWorker.register("./service-worker.js").then((reg) => {
+        if (reg.waiting) {
+          State.waitingSW = reg.waiting;
+          document.getElementById("pwaUpdateBanner")?.classList.add("show");
+        }
+        reg.addEventListener("updatefound", () => {
+          const nw = reg.installing;
+          if (!nw) return;
+          nw.addEventListener("statechange", () => {
+            if (nw.state === "installed" && navigator.serviceWorker.controller) {
+              State.waitingSW = nw;
+              document.getElementById("pwaUpdateBanner")?.classList.add("show");
+            }
+          });
+        });
+      }).catch(() => {});
+
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        window.location.reload();
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, "&#39;");
+    }
+
+    window.addEventListener("online", updateNetworkPill);
+    window.addEventListener("offline", updateNetworkPill);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+    setInterval(() => {
+      updateLiveClock();
+      const s = getSettings();
+      if (s.reminderEnabled !== false) {
+        const now = new Date();
+        const hhmm = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+        if (hhmm === (s.reminderTime || "22:00") && now.getSeconds() < 2) {
+          openDailyReviewModal();
+        }
+      }
+    }, 1000);
+
+    (async function boot() {
+      try {
+        await initDB();
+        applyTheme(getSettings().theme);
+        applyLanguageAndFont();
+        document.getElementById("footerYear").textContent = fmtNum(new Date().getFullYear());
+        buildNavigation();
+        updateNetworkPill();
+        registerServiceWorker();
+        renderCurrentView();
+        await checkPinLock();
+      } catch (err) {
+        document.getElementById("viewMount").innerHTML = `<div class="card"><h2>Database Error</h2><p>${escapeHtml(err.message || String(err))}</p></div>`;
+      }
+    })();
+  </script>
+</body>
+</html>
